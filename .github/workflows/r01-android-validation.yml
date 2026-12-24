@@ -1,0 +1,56 @@
+name: R01 Android validation
+on:
+  push:
+    branches:
+      - lucien/r01-lucid-instrument
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: r01-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK platform
+        shell: bash
+        run: |
+          sdkmanager --install "platforms;android-36.1" "build-tools;36.0.0"
+      - name: Prepare disposable debug signing key
+        shell: bash
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -noprompt -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -dname "CN=Android Debug, O=Android, C=US" -keyalg RSA -keysize 2048 -validity 10000
+          fi
+      - name: Compile, run JVM and Robolectric tests, assemble debug APK
+        shell: bash
+        run: |
+          set -o pipefail
+          bash ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug 2>&1 | tee r01-build.log
+      - name: Collect validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r01-validation-evidence
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            r01-build.log
+            app/build/test-results/testDebugUnitTest/*.xml
+            app/build/reports/tests/testDebugUnitTest/
+      - name: Archive test APK (not an update for installed apps)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r01-disposable-debug-apk-not-for-upgrading
+          retention-days: 7
+          path: app/build/outputs/apk/debug/*.apk
