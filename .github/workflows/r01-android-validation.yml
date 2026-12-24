@@ -1,13 +1,13 @@
-name: R01 Android validation
+name: R02 Android validation
 on:
   push:
     branches:
-      - lucien/r01-lucid-instrument
+      - lucien/r02-unbroken-canvas
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: r01-validation-${{ github.ref }}
+  group: r02-validation-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
@@ -40,23 +40,23 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          bash ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug 2>&1 | tee r01-build.log
+          bash ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:assembleDebug 2>&1 | tee r02-build.log
       - name: Collect validation evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: r01-validation-evidence
+          name: r02-validation-evidence
           if-no-files-found: warn
           retention-days: 7
           path: |
-            r01-build.log
+            r02-build.log
             app/build/test-results/testDebugUnitTest/*.xml
             app/build/reports/tests/testDebugUnitTest/
       - name: Archive test APK (not an update for installed apps)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: r01-disposable-debug-apk-not-for-upgrading
+          name: r02-disposable-debug-apk-not-for-upgrading
           if-no-files-found: warn
           retention-days: 7
           path: app/build/outputs/apk/debug/*.apk

@@ -14,6 +14,7 @@ import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -63,6 +64,7 @@ import com.example.domain.model.PhotoFinishPreset
 import com.example.domain.model.SkepticalInspectionState
 import com.example.domain.model.SyncPropertyMask
 import com.example.domain.model.TypographyRole
+import com.example.ui.components.CanvasLayoutPolicy
 import com.example.ui.components.ArmedActionButton
 import com.example.ui.components.ChamberHeaderBar
 import com.example.ui.theme.LocalActiveWardrobe
@@ -196,13 +198,15 @@ fun DarkroomSupremeScreen(
     }
   }
 
-  Column(
+  BoxWithConstraints(
     modifier = Modifier
       .fillMaxSize()
       .background(Color(wc.background))
       .statusBarsPadding()
       .navigationBarsPadding(),
   ) {
+    val previewHeight = CanvasLayoutPolicy.previewHeight(maxHeight.value, 340f).dp
+    Column(modifier = Modifier.fillMaxSize()) {
     ChamberHeaderBar(
       chamberKey = ChamberKey.DARKROOM_SUPREME,
       defaultTitle = "DARKROOM SUPREME",
@@ -225,7 +229,8 @@ fun DarkroomSupremeScreen(
     Box(
       modifier = Modifier
         .fillMaxWidth()
-        .height(258.dp)
+        .height(previewHeight)
+        .testTag("darkroom_supreme_preview_stage")
         .padding(horizontal = 10.dp)
         .background(if (inspection.neutralBackground) Color(0xFF808080) else Color(0xFF0A080E), RoundedCornerShape(4.dp))
         .border(1.dp, Color(wc.line), RoundedCornerShape(4.dp))
@@ -436,6 +441,7 @@ fun DarkroomSupremeScreen(
           onCommitRevision = onCommitRevision,
         )
       }
+    }
     }
   }
 }

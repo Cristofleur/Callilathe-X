@@ -305,6 +305,7 @@ fun ArmedActionButton(
   accent: Boolean = false,
   enabled: Boolean = true,
   testTag: String? = null,
+  maxLabelLines: Int = 1,
 ) {
   val c = LocalActiveWardrobe.current.colors
   val type = LocalVestiaryTypography.current
@@ -346,7 +347,8 @@ fun ArmedActionButton(
           fontSize = 11.sp,
           letterSpacing = 1.sp,
           color = if (enabled) Color(c.textPrimary) else Color(c.line),
-          maxLines = 1,
+          maxLines = maxLabelLines.coerceIn(1, 3),
+          textAlign = TextAlign.Center,
           overflow = TextOverflow.Ellipsis,
         )
       }

@@ -13,6 +13,7 @@ import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -28,6 +29,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -72,6 +74,7 @@ import com.example.domain.model.ShapeLayer
 import com.example.domain.model.TypographyRole
 import com.example.domain.render.CompositionRenderer
 import com.example.ui.components.ArmedActionButton
+import com.example.ui.components.CanvasLayoutPolicy
 import com.example.ui.components.ArmedCard
 import com.example.ui.components.ArmedColorPickerDialog
 import com.example.ui.components.ChamberHeaderBar
@@ -244,13 +247,16 @@ fun FormPhantomScreen(
     }
   }
 
-  Column(
+  BoxWithConstraints(
     modifier = Modifier
       .fillMaxSize()
       .background(Color(wc.background))
       .statusBarsPadding()
       .navigationBarsPadding(),
   ) {
+    val previewHeight = CanvasLayoutPolicy.previewHeight(maxHeight.value, 320f).dp
+    val bodyScroll = remember(activeTab) { ScrollState(0) }
+    Column(modifier = Modifier.fillMaxSize()) {
     ChamberHeaderBar(
       chamberKey = ChamberKey.FORM_PHANTOM,
       defaultTitle = "FORM & PHANTOM",
@@ -264,7 +270,8 @@ fun FormPhantomScreen(
     Box(
       modifier = Modifier
         .fillMaxWidth()
-        .height(204.dp)
+        .height(previewHeight)
+        .testTag("fp_preview_stage")
         .padding(horizontal = 12.dp, vertical = 6.dp)
         .background(Color(wc.stage), RoundedCornerShape(4.dp))
         .border(1.dp, Color(wc.line), RoundedCornerShape(4.dp)),
@@ -284,25 +291,25 @@ fun FormPhantomScreen(
           modifier = Modifier.padding(16.dp),
         )
       }
-      if (selectedLayer != null) {
+    }
+    if (selectedLayer != null) {
         Surface(
           color = Color(wc.panelElevated).copy(alpha = 0.92f),
           shape = RoundedCornerShape(3.dp),
           border = BorderStroke(1.dp, Color(wc.line)),
           modifier = Modifier
-            .align(Alignment.BottomStart)
-            .padding(8.dp)
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp)
             .testTag("fp_selection_badge"),
         ) {
           Text(
             text = "${selectedLayer.name} · $selectedLayerType · ${shadows.size} shadow${if (shadows.size == 1) "" else "s"}",
             style = type.style(TypographyRole.NUMERICAL).copy(color = Color(wc.textPrimary), fontSize = 10.sp),
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
           )
         }
-      }
     }
 
     // Mode tabs with plain-language pairing
@@ -316,6 +323,7 @@ fun FormPhantomScreen(
           selected = activeTab == tab,
           onClick = { activeTab = tab; onTabSelected(tab) },
           modifier = Modifier.weight(1f),
+          maxLabelLines = 2,
           testTag = "fp_tab_${tab.name.lowercase()}",
         )
       }
@@ -325,7 +333,7 @@ fun FormPhantomScreen(
       modifier = Modifier
         .weight(1f)
         .imePadding()
-        .verticalScroll(rememberScrollState())
+        .verticalScroll(bodyScroll)
         .padding(horizontal = 12.dp, vertical = 8.dp)
         .testTag("fp_scroll_body"),
       verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -931,6 +939,7 @@ fun FormPhantomScreen(
         }
       }
       Spacer(modifier = Modifier.height(28.dp))
+    }
     }
   }
 }

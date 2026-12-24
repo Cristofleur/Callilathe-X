@@ -259,10 +259,20 @@ class FinalInitiationComposeUiTest {
     composeTestRule.onNodeWithText("FORM & PHANTOM", substring = true).assertIsDisplayed()
     composeTestRule.onNodeWithText("MATERIAL FOUNDRY", ignoreCase = false).assertDoesNotExist()
     composeTestRule.onNodeWithTag("fp_geometry_selection_hint").assertIsDisplayed()
+    val stageBefore = composeTestRule.onNodeWithTag("fp_preview_stage").fetchSemanticsNode()
+    val stageOrigin = stageBefore.positionInRoot
+    val stageSize = stageBefore.size
 
     assertVerticallySeparated("preset_search", "fp_preset_search", "category_row", "fp_category_row")
     assertVerticallySeparated("category_row", "fp_category_row", "preset_gallery", "fp_preset_gallery")
     assertVerticallySeparated("svg_input", "fp_svg_input", "svg_import_btn", "fp_svg_import_btn")
+    val stageAfter = composeTestRule.onNodeWithTag("fp_preview_stage").fetchSemanticsNode()
+    assertEquals("Scrolling controls must not move artwork", stageOrigin, stageAfter.positionInRoot)
+    assertEquals("Scrolling controls must not resize artwork", stageSize, stageAfter.size)
+    composeTestRule.onNodeWithTag("fp_tab_phantom").performClick()
+    composeTestRule.onNodeWithTag("fp_phantom_empty_state").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("fp_tab_geometry").performClick()
+    composeTestRule.onNodeWithTag("fp_geometry_selection_hint").assertIsDisplayed()
 
     // Inserting a preset while IMAGE is selected works cleanly
     val firstPreset = GeometryFoundryEngine.PRESETS.first()
@@ -321,7 +331,7 @@ class FinalInitiationComposeUiTest {
     assertEquals(1, latestShadows.size)
     val castId = latestShadows.first().id
     composeTestRule.onNodeWithTag("fp_shadow_item_$castId").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("fp_shadow_handle_pad").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("fp_shadow_handle_pad").performScrollTo().assertIsDisplayed()
 
     // Duplicate creates 2nd independent shadow
     composeTestRule.onNodeWithTag("fp_dup_shadow_$castId").performScrollTo().performClick()

@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -117,6 +118,7 @@ fun M6EditionsStudioScreen(
   val type = LocalVestiaryTypography.current
 
   var activeTab by remember(initialTab) { mutableStateOf(initialTab) }
+  val bodyScroll = remember(activeTab) { ScrollState(0) }
   var axisX by remember { mutableStateOf(ProofAxisKind.TYPOGRAPHY) }
   var axisY by remember { mutableStateOf(ProofAxisKind.MATERIAL) }
   var seedInput by remember { mutableStateOf("17006") }
@@ -193,7 +195,7 @@ fun M6EditionsStudioScreen(
       modifier = Modifier
         .weight(1f)
         .imePadding()
-        .verticalScroll(rememberScrollState())
+        .verticalScroll(bodyScroll)
         .padding(horizontal = 12.dp, vertical = 8.dp)
         .testTag("m6_scroll_body"),
       verticalArrangement = Arrangement.spacedBy(12.dp),

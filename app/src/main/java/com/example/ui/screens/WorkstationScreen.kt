@@ -109,6 +109,7 @@ import com.example.ui.theme.LocalActiveChamberOverride
 import com.example.ui.theme.LocalActiveWardrobe
 import com.example.ui.theme.LocalActiveWorkspace
 import com.example.ui.theme.LocalNeutralLightActive
+import com.example.ui.components.CanvasLayoutPolicy
 import com.example.ui.theme.LocalOpenFieldManual
 import com.example.ui.theme.LocalPersonalization
 import com.example.ui.theme.LocalVestiaryAssetBitmap
@@ -302,13 +303,16 @@ fun WorkstationScreen(
         .navigationBarsPadding(),
   ) {
     VestiarySurfaceOverlay(slot = SurfaceTextureSlot.BACKDROP, modifier = Modifier.fillMaxSize())
-    val isWideLayout = maxWidth > 720.dp && maxWidth > maxHeight
-    val bayHeight =
+    val isWideLayout = CanvasLayoutPolicy.usesSideInspector(maxWidth.value, maxHeight.value)
+    val preferredBayHeight =
       when (personalization.density) {
         UiDensityMode.COMPACT -> 196.dp
         UiDensityMode.SPACIOUS -> 252.dp
         UiDensityMode.ADAPTIVE -> 224.dp
       }
+
+    val bayHeight = CanvasLayoutPolicy.dockHeight(maxHeight.value, preferredBayHeight.value).dp
+    val inspectorWidth = CanvasLayoutPolicy.inspectorWidth(maxWidth.value).dp
 
     Column(modifier = Modifier.fillMaxSize()) {
       if (!viewport.focusMode) {
@@ -347,7 +351,6 @@ fun WorkstationScreen(
               modifier =
                 Modifier
                   .weight(1f)
-                  .widthIn(min = 68.dp)
                   .defaultMinSize(minHeight = 48.dp)
                   .clickable {
                     renameDraft = doc.title
@@ -399,30 +402,30 @@ fun WorkstationScreen(
                 onClick = { onSetActiveTool(WorkstationTool.EXPORT) },
                 testTag = "top_export_button",
               )
-              IconButton(
-                onClick = {
-                  val topic = when (activeTool) {
-                    WorkstationTool.TRANSFORM -> "transform"
-                    WorkstationTool.TYPE -> "type"
-                    WorkstationTool.BLEND -> "blend"
-                    WorkstationTool.COLOR -> "color"
-                    WorkstationTool.CHROMATIC -> "chromatic"
-                    WorkstationTool.DARKROOM -> "darkroom"
-                    WorkstationTool.DISSECTION -> "dissection"
-                    WorkstationTool.EXPORT -> "export"
-                    else -> "workstation"
-                  }
-                  openManual(topic)
-                },
-                modifier = Modifier.testTag("workstation_help_button"),
-              ) {
-                Icon(
-                  imageVector = Icons.AutoMirrored.Outlined.HelpOutline,
-                  contentDescription = "Open Field Manual help",
-                  tint = Color(wc.accentSecondary),
-                  modifier = Modifier.size(20.dp),
-                )
-              }
+            }
+            IconButton(
+              onClick = {
+                val topic = when (activeTool) {
+                  WorkstationTool.TRANSFORM -> "transform"
+                  WorkstationTool.TYPE -> "type"
+                  WorkstationTool.BLEND -> "blend"
+                  WorkstationTool.COLOR -> "color"
+                  WorkstationTool.CHROMATIC -> "chromatic"
+                  WorkstationTool.DARKROOM -> "darkroom"
+                  WorkstationTool.DISSECTION -> "dissection"
+                  WorkstationTool.EXPORT -> "export"
+                  else -> "workstation"
+                }
+                openManual(topic)
+              },
+              modifier = Modifier.testTag("workstation_help_button"),
+            ) {
+              Icon(
+                imageVector = Icons.AutoMirrored.Outlined.HelpOutline,
+                contentDescription = "Open Field Manual help",
+                tint = Color(wc.accentSecondary),
+                modifier = Modifier.size(20.dp),
+              )
             }
             ArmedGlyphButton(
               glyph = ArmedGlyph.MENU,
@@ -549,7 +552,7 @@ fun WorkstationScreen(
               Column(
                 modifier =
                   Modifier
-                    .width(380.dp)
+                    .width(inspectorWidth)
                     .fillMaxHeight()
                     .background(Color(wc.panel))
                     .border(1.dp, Color(wc.line)),
@@ -594,7 +597,7 @@ fun WorkstationScreen(
               onEyedropperColorSampled = onEyedropperColorSampled,
               onCommitMaskBrushStroke = onCommitMaskBrushStroke,
               onAddMaskPolygonVertex = onAddMaskPolygonVertex,
-              modifier = Modifier.weight(1f).fillMaxWidth(),
+              modifier = Modifier.weight(1f).fillMaxWidth().testTag("workstation_canvas_stage"),
             )
             StageViewportBar(
               viewport = viewport,
@@ -632,7 +635,7 @@ fun WorkstationScreen(
           onEyedropperColorSampled = onEyedropperColorSampled,
           onCommitMaskBrushStroke = onCommitMaskBrushStroke,
           onAddMaskPolygonVertex = onAddMaskPolygonVertex,
-          modifier = Modifier.weight(1f).fillMaxWidth(),
+          modifier = Modifier.weight(1f).fillMaxWidth().testTag("workstation_canvas_stage"),
         )
         StageViewportBar(
           viewport = viewport,
@@ -650,6 +653,7 @@ fun WorkstationScreen(
               Modifier
                 .fillMaxWidth()
                 .height(bayHeight)
+                .testTag("workstation_control_bay")
                 .background(Color(wc.panel)),
           ) {
             VestiarySurfaceOverlay(slot = SurfaceTextureSlot.PANEL, modifier = Modifier.matchParentSize())
@@ -721,6 +725,7 @@ private fun StageViewportBar(
       Modifier
         .fillMaxWidth()
         .background(Color(c.stage))
+        .horizontalScroll(rememberScrollState())
         .padding(horizontal = 8.dp, vertical = 2.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -738,7 +743,7 @@ private fun StageViewportBar(
       fontSize = 12.sp,
       color = Color(c.textPrimary),
     )
-    Spacer(modifier = Modifier.weight(1f))
+    Spacer(modifier = Modifier.width(4.dp))
     Surface(
       shape = RoundedCornerShape(3.dp),
       color = if (neutralLightActive) Color(c.active).copy(alpha = 0.25f) else Color(c.panel),
