@@ -21,6 +21,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Provision Android command-line tools
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
       - name: Install Android SDK platform
         shell: bash
         run: |
