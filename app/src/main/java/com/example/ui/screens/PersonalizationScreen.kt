@@ -38,6 +38,7 @@ import com.example.domain.model.AccentThemeChoice
 import com.example.domain.model.DefaultExportFormat
 import com.example.domain.model.PersonalizationPreferences
 import com.example.domain.model.UiDensityMode
+import com.example.ui.components.ContextualManualButton
 import com.example.ui.components.ArmedActionButton
 import com.example.ui.components.ParameterSliderRow
 import com.example.ui.components.SectionLabel
@@ -90,7 +91,7 @@ fun PersonalizationScreen(
           textAlign = TextAlign.Center,
           modifier = Modifier.weight(1f),
         )
-        Spacer(modifier = Modifier.padding(24.dp))
+        ContextualManualButton("personalization")
       }
 
       ArmedStarDivider(modifier = Modifier.padding(horizontal = 20.dp))

@@ -755,3 +755,15 @@ fun ToneCurveEditorCanvas(
     }
   }
 }
+
+/** Contextual help for legacy headers that do not use ChamberHeaderBar. */
+@Composable
+fun ContextualManualButton(topicId: String) {
+  val openManual = LocalOpenFieldManual.current
+  val c = LocalActiveWardrobe.current.colors
+  IconButton(onClick = { openManual(topicId) }, modifier = Modifier.testTag("chamber_help_$topicId")) {
+    Icon(imageVector = Icons.AutoMirrored.Outlined.HelpOutline,
+      contentDescription = "Open Field Manual help", tint = Color(c.accentSecondary),
+      modifier = Modifier.size(20.dp))
+  }
+}

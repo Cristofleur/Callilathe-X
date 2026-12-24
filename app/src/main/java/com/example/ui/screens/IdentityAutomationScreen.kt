@@ -46,6 +46,7 @@ import com.example.domain.model.CompositionDocument
 import com.example.domain.model.FormatTargetSpec
 import com.example.domain.model.IdentityKit
 import com.example.domain.model.OrnamentKind
+import com.example.ui.components.ContextualManualButton
 import com.example.ui.components.ArmedActionButton
 import com.example.ui.components.SectionLabel
 import com.example.ui.theme.ArmedElegancePalette
@@ -103,7 +104,7 @@ fun IdentityAutomationScreen(
           modifier = Modifier.weight(1f),
           textAlign = TextAlign.Center,
         )
-        Spacer(modifier = Modifier.size(48.dp))
+        ContextualManualButton("identity")
       }
 
       ArmedStarDivider(modifier = Modifier.padding(horizontal = 16.dp))

@@ -81,6 +81,36 @@ enum class CommandTarget {
   FIELD_MANUAL,
 }
 
+private fun commandPurpose(target: CommandTarget): String = when (target) {
+  CommandTarget.GENESIS -> "Create a new canvas"
+  CommandTarget.ARCHIVE -> "Open saved projects"
+  CommandTarget.LAYERS -> "Select, reorder and group elements"
+  CommandTarget.MULTIPLICATION -> "Pages, master designs and colorways"
+  CommandTarget.COLOR_LAB -> "Pick colors and build palettes"
+  CommandTarget.CHROMATIC_ISOLATION -> "Recolor selected hues"
+  CommandTarget.DARKROOM -> "Adjust a selected photo"
+  CommandTarget.DARKROOM_SUPREME -> "Develop and batch-grade photographs"
+  CommandTarget.DISSECTION -> "Erase and restore masks"
+  CommandTarget.AUTO_DISSECTION -> "Automatic background removal"
+  CommandTarget.EXPERIMENTAL_LAB -> "Light, ornament and surface experiments"
+  CommandTarget.SPECIMEN_CHAMBER -> "Moodboard and reference notes"
+  CommandTarget.IDENTITY_AUTOMATION -> "Brand kits, formats and CSV batch"
+  CommandTarget.REINCARNATION -> "Transfer a composition blueprint"
+  CommandTarget.EDITIONS_STUDIO -> "Proofs, variations, editions and evidence"
+  CommandTarget.WORKFLOW_STUDIO -> "Print, SVG, adjustment layers and history"
+  CommandTarget.FONT_FOUNDRY -> "Find and import fonts"
+  CommandTarget.TYPE_ATELIER -> "Draw glyphs and build typefaces"
+  CommandTarget.MATERIAL_VAULT -> "Store textures and assets"
+  CommandTarget.MATERIAL_FOUNDRY -> "Create seamless textures and finishes"
+  CommandTarget.FORM_PHANTOM -> "Shapes, vector editing and shadows"
+  CommandTarget.EXPORT -> "Save PNG, JPEG and editable files"
+  CommandTarget.PROSCENIUM -> "Preview a social release sequence"
+  CommandTarget.PRESERVATION -> "Backup, verify and restore"
+  CommandTarget.PERSONALIZATION -> "Readability and editing preferences"
+  CommandTarget.VESTIARY -> "Customize the app identity"
+  CommandTarget.FIELD_MANUAL -> "Instructions and practice projects"
+}
+
 private data class CommandEntry(
   val target: CommandTarget,
   val label: String,
@@ -221,7 +251,8 @@ fun CommandDrawerSheet(
         matchesChamber ||
           entry.label.lowercase().contains(q) ||
           sec.title.lowercase().contains(q) ||
-          entry.keywords.lowercase().contains(q)
+          entry.keywords.lowercase().contains(q) ||
+          commandPurpose(entry.target).lowercase().contains(q)
       }
       if (hits.isEmpty()) null else sec.copy(items = hits)
     }
@@ -299,8 +330,11 @@ fun CommandDrawerSheet(
                   .padding(12.dp),
               verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+              if (filteredSections.isEmpty()) {
+                Text("No matching tools. Try a plain-language task, like shadow, resize, font, or backup.", color = Color(wc.textSecondary), modifier = Modifier.padding(12.dp))
+              }
               filteredSections.forEach { section ->
-                val isOpen = section.id in expandedSections
+                val isOpen = query.isNotBlank() || section.id in expandedSections
                 Column(
                   modifier =
                     Modifier
@@ -360,12 +394,20 @@ fun CommandDrawerSheet(
                         )
                         val ck = chamberKeyFor(entry.target)
                         val displayLabel = if (ck != null) VestiaryEngine.chamberDisplayTitle(wardrobe, ck) else entry.label
-                        Text(
-                          text = displayLabel,
-                          fontFamily = roleStyles.family(TypographyRole.BODY),
-                          fontSize = 14.sp,
-                          color = Color(wc.textPrimary),
-                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                          Text(
+                            text = displayLabel,
+                            fontFamily = roleStyles.family(TypographyRole.BODY),
+                            fontSize = 14.sp,
+                            color = Color(wc.textPrimary),
+                          )
+                          Text(
+                            text = commandPurpose(entry.target),
+                            fontFamily = roleStyles.family(TypographyRole.ANNOTATION),
+                            fontSize = 11.sp,
+                            color = Color(wc.textSecondary),
+                          )
+                        }
                       }
                     }
                   }

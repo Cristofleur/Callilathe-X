@@ -404,6 +404,7 @@ fun WorkstationScreen(
                   val topic = when (activeTool) {
                     WorkstationTool.TRANSFORM -> "transform"
                     WorkstationTool.TYPE -> "type"
+                    WorkstationTool.BLEND -> "blend"
                     WorkstationTool.COLOR -> "color"
                     WorkstationTool.CHROMATIC -> "chromatic"
                     WorkstationTool.DARKROOM -> "darkroom"

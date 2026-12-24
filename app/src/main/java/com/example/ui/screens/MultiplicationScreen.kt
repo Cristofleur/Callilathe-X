@@ -44,6 +44,7 @@ import com.example.domain.model.CompositionDocument
 import com.example.domain.model.NamedPalette
 import com.example.domain.model.ShapeLayer
 import com.example.domain.model.TextLayer
+import com.example.ui.components.ContextualManualButton
 import com.example.ui.components.ArmedActionButton
 import com.example.ui.components.ColorSlotSelectorRow
 import com.example.ui.components.SectionLabel
@@ -115,7 +116,7 @@ fun MultiplicationScreen(
           modifier = Modifier.weight(1f),
           textAlign = TextAlign.Center,
         )
-        Spacer(modifier = Modifier.size(48.dp))
+        ContextualManualButton("multiplication")
       }
 
       ArmedStarDivider(modifier = Modifier.padding(horizontal = 16.dp))

@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.domain.model.SpecimenBoardItem
 import com.example.domain.model.SpecimenItemKind
+import com.example.ui.components.ContextualManualButton
 import com.example.ui.components.ArmedActionButton
 import com.example.ui.components.SectionLabel
 import com.example.ui.theme.ArmedElegancePalette
@@ -85,7 +86,7 @@ fun SpecimenChamberScreen(
           modifier = Modifier.weight(1f),
           textAlign = TextAlign.Center,
         )
-        Spacer(modifier = Modifier.size(48.dp))
+        ContextualManualButton("specimen")
       }
 
       ArmedStarDivider(modifier = Modifier.padding(horizontal = 16.dp))

@@ -51,6 +51,7 @@ import com.example.domain.model.GestureMappingPreferences
 import com.example.domain.model.HistoryBranchNode
 import com.example.domain.model.OpticalInspectionMode
 import com.example.domain.model.PdfPrintOptions
+import com.example.ui.components.ContextualManualButton
 import com.example.ui.components.ArmedActionButton
 import com.example.ui.components.ParameterSliderRow
 import com.example.ui.components.SectionLabel
@@ -123,7 +124,7 @@ fun WorkflowStudioScreen(
           modifier = Modifier.weight(1f),
           textAlign = TextAlign.Center,
         )
-        Spacer(modifier = Modifier.size(48.dp))
+        ContextualManualButton("workflow")
       }
 
       ArmedStarDivider(modifier = Modifier.padding(horizontal = 16.dp))

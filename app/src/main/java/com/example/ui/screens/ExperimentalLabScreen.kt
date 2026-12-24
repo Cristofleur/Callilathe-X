@@ -46,6 +46,7 @@ import com.example.domain.model.OrnamentKind
 import com.example.domain.model.OrnamentSpec
 import com.example.domain.model.SurfaceFinishKind
 import com.example.domain.model.SurfaceSimulatorState
+import com.example.ui.components.ContextualManualButton
 import com.example.ui.components.ArmedActionButton
 import com.example.ui.components.ParameterSliderRow
 import com.example.ui.components.SectionLabel
@@ -108,6 +109,7 @@ fun ExperimentalLabScreen(
           onClick = onOpenSpecimenChamber,
           testTag = "exp_open_specimen_button",
         )
+        ContextualManualButton("experimental")
       }
 
       ArmedStarDivider(modifier = Modifier.padding(horizontal = 16.dp))

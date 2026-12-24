@@ -26,6 +26,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -116,6 +118,10 @@ fun CallilatheAppRoot(viewModel: CallilatheViewModel = viewModel()) {
 @Composable
 fun CallilatheApp(viewModel: CallilatheViewModel) {
   val screen by viewModel.screen.collectAsStateWithLifecycle()
+  val manualVisible by viewModel.fieldManualVisible.collectAsStateWithLifecycle()
+  val manualTopic by viewModel.fieldManualTopicId.collectAsStateWithLifecycle()
+  val formPhantomTab by viewModel.formPhantomTab.collectAsStateWithLifecycle()
+  val editionsTab by viewModel.editionsTab.collectAsStateWithLifecycle()
   val projects by viewModel.projects.collectAsStateWithLifecycle()
   val fonts by viewModel.fonts.collectAsStateWithLifecycle()
   val lastActiveId by viewModel.lastActiveProjectId.collectAsStateWithLifecycle()
@@ -523,6 +529,8 @@ fun CallilatheApp(viewModel: CallilatheViewModel) {
               onApplyMaterialRecipeToShape = viewModel::applyMaterialRecipeToSelectedShape,
               onUpdateShadows = viewModel::updateSelectedLayerShadows,
               onDetachShadowToLayer = viewModel::detachShadowToIndependentLayer,
+              initialTab = formPhantomTab,
+              onTabSelected = viewModel::selectFormPhantomTab,
               onBack = viewModel::returnFromSecondary,
             )
           }
@@ -677,6 +685,8 @@ fun CallilatheApp(viewModel: CallilatheViewModel) {
               onUpdatePrivacyCurtain = viewModel::updateM6PrivacyCurtain,
               onExportProductionPackage = viewModel::exportM6ProductionPackage,
               onOpenReincarnationDiff = { viewModel.navigateTo(AppScreen.REINCARNATION) },
+              initialTab = editionsTab,
+              onTabSelected = viewModel::selectEditionsTab,
               onBack = viewModel::returnFromSecondary,
             )
           }
@@ -832,19 +842,28 @@ fun CallilatheApp(viewModel: CallilatheViewModel) {
           }
         }
 
-        AppScreen.FIELD_MANUAL -> {
-          val manualTopic by viewModel.fieldManualTopicId.collectAsStateWithLifecycle()
+        // Legacy saved routes are migrated to Archive by the ViewModel.
+        AppScreen.FIELD_MANUAL -> Unit
+      }
+      }
+
+      // Keep the chamber composed while help is open. The modal prevents accidental edits.
+      if (manualVisible) {
+        Dialog(
+          onDismissRequest = viewModel::returnFromFieldManual,
+          properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false, decorFitsSystemWindows = false),
+        ) {
           ChamberIdentityProvider(ChamberKey.FIELD_MANUAL) {
             FieldManualScreen(
               initialTopicId = manualTopic,
               hasActiveProject = activeDoc != null,
               onOpenTarget = viewModel::handleCommandTarget,
+              onOpenLesson = viewModel::openFieldManualLesson,
               onLoadDemo = viewModel::loadOrResetFieldManualDemo,
               onBack = viewModel::returnFromFieldManual,
             )
           }
         }
-      }
       }
 
       CommandDrawerSheet(

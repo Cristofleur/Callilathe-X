@@ -134,13 +134,14 @@ fun FormPhantomScreen(
   onDetachShadowToLayer: (String) -> Unit,
   onBack: () -> Unit,
   initialTab: FormPhantomTab = FormPhantomTab.GEOMETRY,
+  onTabSelected: (FormPhantomTab) -> Unit = {},
 ) {
   BackHandler(onBack = onBack)
 
   val wc = LocalActiveWardrobe.current.colors
   val type = LocalVestiaryTypography.current
 
-  var activeTab by remember { mutableStateOf(initialTab) }
+  var activeTab by remember(initialTab) { mutableStateOf(initialTab) }
   var selectedCategory by remember { mutableStateOf<FormCategory?>(null) }
   var presetQuery by remember { mutableStateOf("") }
   var vaultQuery by remember { mutableStateOf("") }
@@ -313,7 +314,7 @@ fun FormPhantomScreen(
         ArmedActionButton(
           label = "${tab.label} · ${tab.plainLabel.uppercase()}",
           selected = activeTab == tab,
-          onClick = { activeTab = tab },
+          onClick = { activeTab = tab; onTabSelected(tab) },
           modifier = Modifier.weight(1f),
           testTag = "fp_tab_${tab.name.lowercase()}",
         )

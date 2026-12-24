@@ -72,7 +72,7 @@ import com.example.ui.theme.LocalVestiaryTypography
 enum class M6Tab(val label: String, val helpTopicId: String) {
   PROOF17("17TH PROOF", "proof"),
   EDITIONS("EDITIONS", "editions"),
-  BATCH("BATCH", "editions"),
+  BATCH("BATCH", "batch"),
   GUIDES("GUIDES", "guides"),
   FITTING("FITTING", "fitting"),
   EVIDENCE("EVIDENCE", "evidence"),
@@ -109,13 +109,14 @@ fun M6EditionsStudioScreen(
   onOpenReincarnationDiff: () -> Unit,
   onBack: () -> Unit,
   initialTab: M6Tab = M6Tab.PROOF17,
+  onTabSelected: (M6Tab) -> Unit = {},
 ) {
   BackHandler(onBack = onBack)
 
   val wc = LocalActiveWardrobe.current.colors
   val type = LocalVestiaryTypography.current
 
-  var activeTab by remember { mutableStateOf(initialTab) }
+  var activeTab by remember(initialTab) { mutableStateOf(initialTab) }
   var axisX by remember { mutableStateOf(ProofAxisKind.TYPOGRAPHY) }
   var axisY by remember { mutableStateOf(ProofAxisKind.MATERIAL) }
   var seedInput by remember { mutableStateOf("17006") }
@@ -182,7 +183,7 @@ fun M6EditionsStudioScreen(
         ArmedActionButton(
           label = tab.label,
           selected = activeTab == tab,
-          onClick = { activeTab = tab },
+          onClick = { activeTab = tab; onTabSelected(tab) },
           testTag = "m6_tab_${tab.name.lowercase()}",
         )
       }
@@ -774,7 +775,7 @@ fun M6EditionsStudioScreen(
                 )
                 ArmedActionButton(
                   label = "GO TO EDITIONS TAB",
-                  onClick = { activeTab = M6Tab.EDITIONS },
+                  onClick = { activeTab = M6Tab.EDITIONS; onTabSelected(M6Tab.EDITIONS) },
                 )
               }
             } else {

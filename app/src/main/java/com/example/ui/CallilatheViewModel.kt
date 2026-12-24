@@ -211,13 +211,22 @@ class CallilatheViewModel(
   private val initialScreen =
     savedStateHandle.get<String>(KEY_SCREEN)
       ?.let { runCatching { AppScreen.valueOf(it) }.getOrNull() }
-      ?: AppScreen.THRESHOLD
+      ?.takeUnless { it == AppScreen.FIELD_MANUAL }
+      ?: if (savedStateHandle.get<String>(KEY_SCREEN) == AppScreen.FIELD_MANUAL.name) AppScreen.ARCHIVE else AppScreen.THRESHOLD
 
   private val _screen = MutableStateFlow(initialScreen)
   val screen: StateFlow<AppScreen> = _screen.asStateFlow()
 
-  private val _returnScreen = MutableStateFlow(AppScreen.ARCHIVE)
-  private val _manualReturnScreen = MutableStateFlow(AppScreen.ARCHIVE)
+  private var chamberHistory: List<AppScreen> = emptyList()
+  private val _fieldManualVisible = MutableStateFlow(false)
+  val fieldManualVisible: StateFlow<Boolean> = _fieldManualVisible.asStateFlow()
+  private val _formPhantomTab = MutableStateFlow(com.example.ui.screens.formphantom.FormPhantomTab.GEOMETRY)
+  val formPhantomTab = _formPhantomTab.asStateFlow()
+  private val _editionsTab = MutableStateFlow(com.example.ui.screens.editions.M6Tab.PROOF17)
+  val editionsTab = _editionsTab.asStateFlow()
+
+  fun selectFormPhantomTab(tab: com.example.ui.screens.formphantom.FormPhantomTab) { _formPhantomTab.value = tab }
+  fun selectEditionsTab(tab: com.example.ui.screens.editions.M6Tab) { _editionsTab.value = tab }
   private val _fieldManualTopicId = MutableStateFlow<String?>(null)
   val fieldManualTopicId: StateFlow<String?> = _fieldManualTopicId.asStateFlow()
 
@@ -482,33 +491,25 @@ class CallilatheViewModel(
   }
 
   fun navigateTo(target: AppScreen) {
+    if (target == AppScreen.FIELD_MANUAL) {
+      openFieldManual()
+      return
+    }
     val cur = _screen.value
-    if (target != cur && cur != AppScreen.THRESHOLD) {
-      val secondaryScreens = setOf(
-        AppScreen.FONT_FOUNDRY,
-        AppScreen.TYPE_ATELIER,
-        AppScreen.MATERIAL_VAULT,
-        AppScreen.MATERIAL_FOUNDRY,
-        AppScreen.FORM_PHANTOM,
-        AppScreen.EDITIONS_STUDIO,
-        AppScreen.MULTIPLICATION,
-        AppScreen.AUTO_DISSECTION,
-        AppScreen.PRESERVATION,
-        AppScreen.PERSONALIZATION,
-        AppScreen.PROSCENIUM,
-        AppScreen.VESTIARY,
-      )
-      if (target in secondaryScreens && cur !in secondaryScreens) {
-        _returnScreen.value = cur
-      }
+    _fieldManualVisible.value = false
+    if (target != cur) {
+      chamberHistory = ChamberNavigation.advance(chamberHistory, cur, target)
     }
     _screen.value = target
     savedStateHandle[KEY_SCREEN] = target.name
   }
 
   fun returnFromSecondary() {
-    val fallback = if (_activeDocument.value != null) _returnScreen.value else AppScreen.ARCHIVE
-    navigateTo(fallback)
+    val back = ChamberNavigation.retreat(chamberHistory, _screen.value, _activeDocument.value != null)
+    chamberHistory = back.remaining
+    _fieldManualVisible.value = false
+    _screen.value = back.destination
+    savedStateHandle[KEY_SCREEN] = back.destination.name
   }
 
   fun handleCommandTarget(target: CommandTarget) {
@@ -544,19 +545,37 @@ class CallilatheViewModel(
   }
 
   fun openFieldManual(topicId: String? = null) {
-    val cur = _screen.value
-    if (cur != AppScreen.FIELD_MANUAL) {
-      _manualReturnScreen.value = cur
-    }
     _fieldManualTopicId.value = topicId
-    _screen.value = AppScreen.FIELD_MANUAL
-    savedStateHandle[KEY_SCREEN] = AppScreen.FIELD_MANUAL.name
+    _fieldManualVisible.value = true
   }
 
   fun returnFromFieldManual() {
-    val target = _manualReturnScreen.value
-    _screen.value = target
-    savedStateHandle[KEY_SCREEN] = target.name
+    _fieldManualVisible.value = false
+  }
+
+  /** Open the exact tool demonstrated by a Field Manual article. */
+  fun openFieldManualLesson(topicId: String, target: CommandTarget) {
+    when (topicId) {
+      "transform" -> openToolOrArchive(WorkstationTool.TRANSFORM)
+      "type" -> openToolOrArchive(WorkstationTool.TYPE)
+      "blend" -> openToolOrArchive(WorkstationTool.BLEND)
+      "geometry", "phantom" -> {
+        selectFormPhantomTab(if (topicId == "phantom") com.example.ui.screens.formphantom.FormPhantomTab.PHANTOM else com.example.ui.screens.formphantom.FormPhantomTab.GEOMETRY)
+        handleCommandTarget(target)
+      }
+      "proof", "editions", "batch", "guides", "fitting", "evidence" -> {
+        selectEditionsTab(when (topicId) {
+          "editions" -> com.example.ui.screens.editions.M6Tab.EDITIONS
+          "batch" -> com.example.ui.screens.editions.M6Tab.BATCH
+          "guides" -> com.example.ui.screens.editions.M6Tab.GUIDES
+          "fitting" -> com.example.ui.screens.editions.M6Tab.FITTING
+          "evidence" -> com.example.ui.screens.editions.M6Tab.EVIDENCE
+          else -> com.example.ui.screens.editions.M6Tab.PROOF17
+        })
+        handleCommandTarget(target)
+      }
+      else -> handleCommandTarget(target)
+    }
   }
 
   fun loadOrResetFieldManualDemo(

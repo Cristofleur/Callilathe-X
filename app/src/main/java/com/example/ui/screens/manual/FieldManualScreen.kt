@@ -73,6 +73,7 @@ fun FieldManualScreen(
   onOpenTarget: (CommandTarget) -> Unit,
   onLoadDemo: (demoId: String, reset: Boolean, destination: CommandTarget) -> Unit,
   onBack: () -> Unit,
+  onOpenLesson: ((String, CommandTarget) -> Unit)? = null,
 ) {
   BackHandler(onBack = onBack)
 
@@ -198,7 +199,7 @@ fun FieldManualScreen(
           expanded = topic.id in expandedTopicIds,
           hasActiveProject = hasActiveProject,
           onToggle = { expandedTopicIds = if (topic.id in expandedTopicIds) expandedTopicIds - topic.id else expandedTopicIds + topic.id },
-          onOpenTarget = onOpenTarget,
+          onOpenTarget = { target -> if (onOpenLesson != null && target != CommandTarget.ARCHIVE) onOpenLesson(topic.id, target) else onOpenTarget(target) },
         )
       }
 
@@ -314,7 +315,7 @@ fun FieldManualScreen(
             expanded = topic.id in expandedTopicIds || q.isNotEmpty(),
             hasActiveProject = hasActiveProject,
             onToggle = { expandedTopicIds = if (topic.id in expandedTopicIds) expandedTopicIds - topic.id else expandedTopicIds + topic.id },
-            onOpenTarget = onOpenTarget,
+            onOpenTarget = { target -> if (onOpenLesson != null && target != CommandTarget.ARCHIVE) onOpenLesson(topic.id, target) else onOpenTarget(target) },
           )
         }
       }
