@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.domain.manual.FieldManualContent
 import com.example.domain.manual.FieldManualGroup
+import com.example.domain.manual.FieldManualTopic
 import com.example.domain.model.ChamberKey
 import com.example.domain.model.TypographyRole
 import com.example.ui.components.ArmedActionButton
@@ -115,6 +116,11 @@ fun FieldManualScreen(
     }
   }
 
+  val contextualTopic = if (q.isEmpty() && selectedFilter == ManualFilter.ALL) {
+    visibleTopics.firstOrNull { it.id == initialTopicId }
+  } else null
+  val remainingTopics = visibleTopics.filterNot { it.id == contextualTopic?.id }
+
   val visibleGlossary = remember(q, selectedFilter) {
     val show = selectedFilter == ManualFilter.ALL || selectedFilter == ManualFilter.GLOSSARY || q.isNotEmpty()
     if (!show) emptyList()
@@ -169,20 +175,39 @@ fun FieldManualScreen(
         .testTag("manual_scroll_body"),
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+      OutlinedTextField(
+        value = searchQuery,
+        onValueChange = { searchQuery = it },
+        label = { Text("Search the manual") },
+        placeholder = { Text("Try shadow, proof, SVG, backup…", fontSize = 12.sp) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth().testTag("manual_search_input"),
+      )
+
+      // Contextual help must open the actual requested lesson, not a distant section.
+      contextualTopic?.let { topic ->
+        SectionLabel("CURRENT TOOL · ${topic.plainName}", modifier = Modifier.testTag("manual_contextual_topic"))
+        ArmedActionButton(
+          label = "RETURN TO PREVIOUS SCREEN",
+          onClick = onBack,
+          modifier = Modifier.fillMaxWidth(),
+          testTag = "manual_return_to_tool",
+        )
+        ManualTopicCard(
+          topic = topic,
+          expanded = topic.id in expandedTopicIds,
+          hasActiveProject = hasActiveProject,
+          onToggle = { expandedTopicIds = if (topic.id in expandedTopicIds) expandedTopicIds - topic.id else expandedTopicIds + topic.id },
+          onOpenTarget = onOpenTarget,
+        )
+      }
+
       // Intro + search + export
       ArmedCard {
         SectionLabel("OFFLINE OWNER'S REFERENCE · ${FieldManualContent.MANUAL_VERSION}")
         Text(
           "What to select, what to do, what should happen, and what to check when it does not. Works fully offline.",
           style = type.style(TypographyRole.BODY).copy(color = Color(wc.textSecondary), fontSize = 12.sp),
-        )
-        OutlinedTextField(
-          value = searchQuery,
-          onValueChange = { searchQuery = it },
-          label = { Text("Search the manual") },
-          placeholder = { Text("Try shadow, proof, SVG, backup…", fontSize = 12.sp) },
-          singleLine = true,
-          modifier = Modifier.fillMaxWidth().testTag("manual_search_input"),
         )
         Row(
           modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -280,83 +305,17 @@ fun FieldManualScreen(
         }
       }
 
-      // Source-verified Chamber & Tool Topics
-      if (visibleTopics.isNotEmpty()) {
-        SectionLabel("CHAMBERS & TOOLS (${visibleTopics.size})")
-        visibleTopics.forEach { topic ->
-          val expanded = topic.id in expandedTopicIds || q.isNotEmpty()
-          Surface(
-            color = Color(wc.panel),
-            border = BorderStroke(1.dp, if (expanded) Color(wc.active) else Color(wc.line)),
-            shape = RoundedCornerShape(3.dp),
-            modifier = Modifier.fillMaxWidth().testTag("manual_topic_${topic.id}"),
-          ) {
-            Column(
-              modifier = Modifier.fillMaxWidth().padding(12.dp),
-              verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-              Row(
-                modifier = Modifier
-                  .fillMaxWidth()
-                  .defaultMinSize(minHeight = 48.dp)
-                  .clickable {
-                    expandedTopicIds =
-                      if (topic.id in expandedTopicIds) expandedTopicIds - topic.id
-                      else expandedTopicIds + topic.id
-                  },
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-              ) {
-                Column(modifier = Modifier.weight(1f)) {
-                  Text(
-                    topic.title,
-                    style = type.style(TypographyRole.HEADING).copy(color = Color(wc.textPrimary), fontSize = 14.sp),
-                  )
-                  Text(
-                    "${topic.plainName} · ${topic.group.label}",
-                    style = type.style(TypographyRole.ANNOTATION).copy(color = Color(wc.textSecondary), fontSize = 11.sp),
-                  )
-                }
-                Text(
-                  if (expanded) "−" else "+",
-                  style = type.style(TypographyRole.NUMERICAL).copy(color = Color(wc.accentSecondary), fontSize = 18.sp),
-                )
-              }
-
-              if (expanded) {
-                ManualField("Verification status", topic.verificationStatus)
-                ManualField("How to enter", topic.howToEnter)
-                ManualField("Before you begin", topic.prerequisites)
-                Text(
-                  "NUMBERED STEPS",
-                  style = type.style(TypographyRole.ANNOTATION).copy(color = Color(wc.accentSecondary), fontSize = 10.sp, letterSpacing = 1.sp),
-                )
-                topic.steps.forEachIndexed { idx, s ->
-                  Text(
-                    "${idx + 1}. $s",
-                    style = type.style(TypographyRole.BODY).copy(color = Color(wc.textPrimary), fontSize = 12.sp),
-                  )
-                }
-                ManualField("Expected result", topic.expectedResult)
-                ManualField("Save / Undo / Cancel", topic.saveUndoCancel)
-                ManualField("If it does not work", topic.troubleshooting)
-                ManualField("Limitations", topic.limitations)
-
-                topic.routeTarget?.let { target ->
-                  val blockedByMissingProject = topic.requiresProject && !hasActiveProject
-                  ArmedActionButton(
-                    label = if (blockedByMissingProject) "OPEN ARCHIVE FIRST (PROJECT NEEDED)" else "OPEN ${topic.title.uppercase()} →",
-                    accent = !blockedByMissingProject,
-                    onClick = {
-                      onOpenTarget(if (blockedByMissingProject) CommandTarget.ARCHIVE else target)
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    testTag = "manual_deeplink_${topic.id}",
-                  )
-                }
-              }
-            }
-          }
+      // The contextual lesson is already rendered at the top; do not duplicate it.
+      if (remainingTopics.isNotEmpty()) {
+        SectionLabel("CHAMBERS & TOOLS (${remainingTopics.size})")
+        remainingTopics.forEach { topic ->
+          ManualTopicCard(
+            topic = topic,
+            expanded = topic.id in expandedTopicIds || q.isNotEmpty(),
+            hasActiveProject = hasActiveProject,
+            onToggle = { expandedTopicIds = if (topic.id in expandedTopicIds) expandedTopicIds - topic.id else expandedTopicIds + topic.id },
+            onOpenTarget = onOpenTarget,
+          )
         }
       }
 
@@ -403,6 +362,86 @@ fun FieldManualScreen(
       }
 
       Spacer(modifier = Modifier.height(28.dp))
+    }
+  }
+}
+
+@Composable
+private fun ManualTopicCard(
+  topic: FieldManualTopic,
+  expanded: Boolean,
+  hasActiveProject: Boolean,
+  onToggle: () -> Unit,
+  onOpenTarget: (CommandTarget) -> Unit,
+) {
+  val wc = LocalActiveWardrobe.current.colors
+  val type = LocalVestiaryTypography.current
+  Surface(
+    color = Color(wc.panel),
+    border = BorderStroke(1.dp, if (expanded) Color(wc.active) else Color(wc.line)),
+    shape = RoundedCornerShape(3.dp),
+    modifier = Modifier.fillMaxWidth().testTag("manual_topic_${topic.id}"),
+  ) {
+    Column(
+      modifier = Modifier.fillMaxWidth().padding(12.dp),
+      verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .defaultMinSize(minHeight = 48.dp)
+          .clickable(onClick = onToggle),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        Column(modifier = Modifier.weight(1f)) {
+          Text(
+            topic.title,
+            style = type.style(TypographyRole.HEADING).copy(color = Color(wc.textPrimary), fontSize = 14.sp),
+          )
+          Text(
+            "${topic.plainName} · ${topic.group.label}",
+            style = type.style(TypographyRole.ANNOTATION).copy(color = Color(wc.textSecondary), fontSize = 11.sp),
+          )
+        }
+        Text(
+          if (expanded) "−" else "+",
+          style = type.style(TypographyRole.NUMERICAL).copy(color = Color(wc.accentSecondary), fontSize = 18.sp),
+        )
+      }
+
+      if (expanded) {
+        ManualField("Verification status", topic.verificationStatus)
+        ManualField("How to enter", topic.howToEnter)
+        ManualField("Before you begin", topic.prerequisites)
+        Text(
+          "NUMBERED STEPS",
+          style = type.style(TypographyRole.ANNOTATION).copy(color = Color(wc.accentSecondary), fontSize = 10.sp, letterSpacing = 1.sp),
+        )
+        topic.steps.forEachIndexed { idx, s ->
+          Text(
+            "${idx + 1}. $s",
+            style = type.style(TypographyRole.BODY).copy(color = Color(wc.textPrimary), fontSize = 12.sp),
+          )
+        }
+        ManualField("Expected result", topic.expectedResult)
+        ManualField("Save / Undo / Cancel", topic.saveUndoCancel)
+        ManualField("If it does not work", topic.troubleshooting)
+        ManualField("Limitations", topic.limitations)
+
+        topic.routeTarget?.let { target ->
+          val blockedByMissingProject = topic.requiresProject && !hasActiveProject
+          ArmedActionButton(
+            label = if (blockedByMissingProject) "OPEN ARCHIVE FIRST (PROJECT NEEDED)" else "OPEN ${topic.title.uppercase()} →",
+            accent = !blockedByMissingProject,
+            onClick = {
+              onOpenTarget(if (blockedByMissingProject) CommandTarget.ARCHIVE else target)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            testTag = "manual_deeplink_${topic.id}",
+          )
+        }
+      }
     }
   }
 }
