@@ -335,6 +335,7 @@ class FinalInitiationComposeUiTest {
   @Test
   fun fieldManual_offlineSearchAndExportsAndSyntheticAlphaDemo() {
     var loadedDemoId: String? = null
+    var returnedFromHelp = false
     composeTestRule.setContent {
       CallilatheXTheme(darkTheme = true) {
         ChamberIdentityProvider(ChamberKey.FIELD_MANUAL) {
@@ -343,14 +344,17 @@ class FinalInitiationComposeUiTest {
             hasActiveProject = true,
             onOpenTarget = {},
             onLoadDemo = { id, _, _ -> loadedDemoId = id },
-            onBack = {},
+            onBack = { returnedFromHelp = true },
           )
         }
       }
     }
 
     composeTestRule.onNodeWithText("FIELD MANUAL", substring = true).assertIsDisplayed()
-    composeTestRule.onNodeWithTag("manual_topic_phantom").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("manual_contextual_topic").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("manual_return_to_tool").assertIsDisplayed().performClick()
+    assertTrue("Return to previous screen must invoke back handler", returnedFromHelp)
+    composeTestRule.onNodeWithTag("manual_topic_phantom").assertIsDisplayed()
     composeTestRule.onNodeWithTag("manual_load_demo_cutout_shadow").performScrollTo().performClick()
     assertEquals("demo_cutout_shadow", loadedDemoId)
 
