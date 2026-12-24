@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.M6EditionsAcceptanceTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:29:05.602Z" hostname="localhost" time="0.214">
+  <properties/>
+  <testcase name="m64_to_m67_guidesFittingCommissionEvidenceAndPrivacyCurtain" classname="com.example.M6EditionsAcceptanceTest" time="0.054"/>
+  <testcase name="m62_reincarnationDiffTransfersRelativeDeltaBlocksPrivateMasksAndSkipsMissingRoles" classname="com.example.M6EditionsAcceptanceTest" time="0.033"/>
+  <testcase name="m63_editionFormatsProsceniumBatchIsolationRetryAndPackageRoundTrip" classname="com.example.M6EditionsAcceptanceTest" time="0.069"/>
+  <testcase name="m61_seventeenthProofProtectsPortraitAndSignatureAndSupportsCrossAxisMix" classname="com.example.M6EditionsAcceptanceTest" time="0.054"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

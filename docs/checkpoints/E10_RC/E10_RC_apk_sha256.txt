@@ -1,0 +1,1 @@
+6be29ea56d7693990d982b5d6fcc75eb39855787364dabfe18b8952ba94bec90  docs/checkpoints/E10_RC/callilathe-x-2.0-rc1-debug.apk

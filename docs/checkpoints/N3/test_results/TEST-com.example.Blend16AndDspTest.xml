@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.Blend16AndDspTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-17T14:32:49.315Z" hostname="localhost" time="4.733">
+  <properties/>
+  <testcase name="darkroom curves and palette colorway ink slots work deterministically" classname="com.example.Blend16AndDspTest" time="4.565"/>
+  <testcase name="all 16 blend modes produce bounded finite RGB values and composite cleanly" classname="com.example.Blend16AndDspTest" time="0.048"/>
+  <testcase name="color lab hsl roundtrip and 8-band authority neutral gray preservation" classname="com.example.Blend16AndDspTest" time="0.037"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

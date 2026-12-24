@@ -1,0 +1,1 @@
+4ec85b2a6c678045a6a2884a6c4058b2efd02d99d4d6738fb415f3c1bd95097d  docs/checkpoints/M2/callilathe-x-m2-debug.apk

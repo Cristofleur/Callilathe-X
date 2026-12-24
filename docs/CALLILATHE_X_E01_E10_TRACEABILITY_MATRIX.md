@@ -1,0 +1,44 @@
+# CALLILATHE X — Complete Traceability Matrix (E01–E10 & A01–A34)
+
+- **Owner**: Cristofleur
+- **Identity**: Armed Elegance
+- **Application ID**: `com.cristofleur.callilathe`
+- **Release Candidate**: `2.0-rc1` (`versionCode = 9`)
+- **Room Schema**: Version `4` (`MIGRATION_1_2 → MIGRATION_2_3 → MIGRATION_3_4`)
+- **Automated Verification**: **15 suites, 47/47 tests passed, 0 failed, 0 errors, 0 skipped** (`./gradlew :app:testDebugUnitTest :app:assembleDebug`)
+
+> **Verification Honesty Legend**
+> - **JVM-PASS / ROBOLECTRIC-PASS**: Executed and asserted via automated JVM or Robolectric SDK 36 tests.
+> - **COMPILE-VERIFIED**: Kotlin/Compose code compiled cleanly into `callilathe-x-2.0-rc1-debug.apk`.
+> - **PHYSICAL-DEVICE-PENDING**: Requires interactive verification on owner's Samsung Galaxy S23 & Galaxy A16 5G.
+
+## 1. Excess of Faculties Expansion (E01–E10)
+
+| Phase | Scope | Native Implementation | Automated Verification | Honest Limitations / Device Status |
+| --- | --- | --- | --- | --- |
+| **E01** | Chromatic Composition (1–24 manual swatches, HEX/RGB/HSL/HSV, wheel/SV/alpha, dual-source eyedropper, extract 3–12, collections/tags/search/reorder, swatch lock, 6 harmonies, variations, gradients, JSON/HEX I/O, selective/global apply, colorways, WCAG 2.1 contrast) | `ColorLabEngine`, `ChromaticCompositionTools`, `ChromaticPickerWidgets`, `ColorLabPaletteManager`, `LibraryRepository`, Room v3 (`MIGRATION_2_3`) | **ROBOLECTRIC-PASS** (`PhaseE01ChromaticCompositionTest`, 10/10) | **PHYSICAL-DEVICE-PENDING**: Touch drag smoothness on color wheel, SAF picker round-trip. |
+| **E02** | Material Imbuement (editable image/texture fills on text, glyphs, shapes, custom paths, compatible groups; independent scale/rotate/translate/repeat/mirror/tint/opacity/blend; clipping masks; Material Vault) | `MaterialImbuementEngine`, `ExpansionCodec`, `ExpansionModels`, `CompositionRenderer` (`BitmapShader` + custom vector paths + `clippingParentId`) | **ROBOLECTRIC-PASS** (`PhaseE02ToE10ExpansionTest`) | **PHYSICAL-DEVICE-PENDING**: High-res texture shader performance & nested clip visual accuracy on S23/A16 5G. |
+| **E03** | Surgical Dissection (offline subject segmentation, foreground/background scribble guidance, fast guided filter, erode/dilate, edge refinement, color-fringe decontamination, mask-only preview, adjustable brushes) | `AutomaticDissectionEngine` (`targetMaxEdge = 384`, `OFFLINE_MODEL_LIMITATION_NOTE`), `AutomaticDissectionScreen` | **ROBOLECTRIC-PASS** (`PhaseE02ToE10ExpansionTest`, `PhaseN3FeaturesTest`) | **OFFLINE HEURISTIC NOTE**: Zero-cloud luminance/chrominance + guided filter heuristic, not a neural alpha-matting network; hair, fur, lace, jewelry, and translucent fabrics require manual brush/erase refinement. **PHYSICAL-DEVICE-PENDING**. |
+| **E04** | Unbounded Canvas (fixed, vertically expandable, horizontally expandable, freeform; safe render scaling; rulers/ticks; snap to guides/canvas; artboard export; carousel slicing) | `UnboundedCanvasEngine`, `CompositionRenderer` (safe render scale) | **ROBOLECTRIC-PASS** (`PhaseE02ToE10ExpansionTest`) | **PHYSICAL-DEVICE-PENDING**: Memory ceiling & pan/zoom responsiveness on very large canvases (Galaxy A16 5G RAM budget). |
+| **E05** | New Launcher Identity (owner's `Callilathe_logo_fafc9766.jpg` cropped cleanly removing top/right bright-indigo edge, centered on `#0B0623` inside 66dp adaptive safe zone, monochrome glyph conflict removed, square + round mipmaps generated) | `res/drawable/ic_launcher_art.png`, `ic_launcher_background.xml`, `ic_launcher_foreground.xml`, `mipmap-anydpi-v26/ic_launcher*.xml`, `mipmap-{mdpi..xxxhdpi}/ic_launcher*.png` | **COMPILE-VERIFIED** (no legacy `.webp` conflicts, resources packaged cleanly) | **PHYSICAL-DEVICE-PENDING**: Visual inspection across Samsung One UI squircle/circle/teardrop launcher masks. |
+| **E06** | Typographic Faculties (variable font axes via `fontVariationSettings` API 26+, outline-only text, material fills inside text/glyphs, text outline paths, reusable typographic styles stored in Room v4) | `TypographicSorceryEngine`, `ExpansionDao` (`typographic_styles`), `CallilatheDatabase` v4 | **ROBOLECTRIC-PASS** (`PhaseE02ToE10ExpansionTest`, `PhaseN3FeaturesTest`) | **PHYSICAL-DEVICE-PENDING**: Variable font axis rendering on owner's installed variable fonts & 3,867-font scroll smoothness. |
+| **E07** | Experimental Artistic Faculties (Light Architect, Ornamentation Engine, Surface Finish simulator w/ API 29+ `BlendMode.HARD_LIGHT` / API 24–28 `OVERLAY` fallback, Parallel Reality branches, Specimen Chamber moodboards) | `ExperimentalInstrumentsEngine`, `ExperimentalLabScreen`, `SpecimenChamberScreen`, `ExpansionDao` (`specimen_items`, `history_branches`) | **ROBOLECTRIC-PASS** (`PhaseE02ToE10ExpansionTest`) | **PHYSICAL-DEVICE-PENDING**: Visual lighting/foil/chrome/bevel quality & branch switching UX. |
+| **E08** | Identity & Production Automation (RFC-4180 CSV parser, variable substitution, CSV batch document merge, multi-format layout adaptation, Identity Kits stored in Room v4, linked object propagation) | `ProductionAutomationEngine`, `IdentityAutomationScreen`, `ExpansionDao` (`identity_kits`) | **ROBOLECTRIC-PASS** (`PhaseE02ToE10ExpansionTest`) | **PHYSICAL-DEVICE-PENDING**: Large CSV batch generation speed & SAF export workflow. |
+| **E09** | Reincarnation Engine (capture reusable composition blueprints across layout/color/ornaments, apply selectively producing independent cloned `CompositionDocument` with fresh UUIDs without mutating source) | `ReincarnationEngine`, `ReincarnationScreen`, `ExpansionDao` (`reincarnations`) | **ROBOLECTRIC-PASS** (`PhaseE02ToE10ExpansionTest`) | **PHYSICAL-DEVICE-PENDING**: Multi-layer blueprint round-trip & preview inspection. |
+| **E10** | Professional Workflow Refinements (adjustment layers, boolean geometry via `Path.op`, mask vectorization, perspective warp via `Matrix.setPolyToPoly`, gradient mesh, heal/clone strokes, optical inspection matrices, SVG import/export via `XmlPullParser`, print-ready PDF export via `PdfDocument`, custom brushes, gesture mapping prefs, searchable Quick Command Drawer) | `WorkflowRefinementsEngine`, `WorkflowStudioScreen`, `CommandDrawerSheet`, `ExpansionRepository` (DataStore gesture prefs + `custom_brushes`), `CompositionRenderer` | **ROBOLECTRIC-PASS** (`PhaseE02ToE10ExpansionTest` verifies adjustment, boolean, vectorization, mesh, inspection, SVG I/O, and PDF trim/bleed/page point math) | **ROBOLECTRIC NOTE**: Robolectric JVM SDK 36 lacks native `PdfDocument` writer (`mNativeDocument == 0`) and real `setPolyToPoly` projection math; both are **PHYSICAL-DEVICE-PENDING**. |
+
+## 2. Regression Preservation Matrix (A01–A34)
+
+All N0–N4 capabilities remain intact and compiled into `2.0-rc1`:
+
+| ID | Capability | Status in `2.0-rc1` |
+| --- | --- | --- |
+| **A01–A04** | Canvas presets (`3000×3000`), photo EXIF import, immutable SHA-256 asset store, transforms, normalized crop | **JVM-PASS / ROBOLECTRIC-PASS** (`DocumentCodecTest`, `ProjectRepositoryRobolectricTest`, `LayerGeometryTest`) |
+| **A05–A06** | Pan/zoom up to 4000% isolated from undo, Armed Elegance stationary stage, Focus mode, `48.dp` targets | **COMPILE-VERIFIED** |
+| **A07–A11** | 16 blend modes, Font Foundry (3,867 fonts), SFNT parser, Typographic Sorcery, Unicode cabinet, glyph audit | **JVM-PASS / ROBOLECTRIC-PASS** (`Blend16AndDspTest`, `SfntParserTest`, `PhaseN3FeaturesTest`, `PhaseE02ToE10ExpansionTest`) |
+| **A12–A15** | Color Lab, Chromatic Laboratory, 8-band Chromatic Authority, 7 Armed Elegance palettes (expanded by E01) | **ROBOLECTRIC-PASS** (`Blend16AndDspTest`, `PhaseE01ChromaticCompositionTest`) |
+| **A16–A20** | Dissection & Material Alchemy, offline automatic dissection, Optical Lab/Darkroom `.cube` LUTs, Material Cabinet (expanded by E02/E03) | **ROBOLECTRIC-PASS** (`PhaseN3FeaturesTest`, `PhaseE02ToE10ExpansionTest`) |
+| **A21–A25** | Multiplication Engine (multi-page books, ZIP/contact sheets), Sovereign Workshop (expanded by E08/E09/E10) | **ROBOLECTRIC-PASS / COMPILE-VERIFIED** (`Edition018AndBatchExportTest`, `PhaseE02ToE10ExpansionTest`) |
+| **A26–A29** | Integrity Engine, Room WAL, checkpoints, Edition 018 migration with `extraFieldsJson` preservation | **ROBOLECTRIC-PASS** (`Migration1To2RobolectricTest`, `Edition018AndBatchExportTest`, `PhaseN4PolishAndPersonalizationTest`, `PhaseE02ToE10ExpansionTest`) |
+| **A30–A31** | Offline-first autonomy (zero WebView, zero cloud/ads), in-place upgrade protecting 3,867 fonts (`versionCode = 9`) | **ROBOLECTRIC-PASS** (v3→v4 migration fixture preserves all 3,867 fonts + 6 new tables) |
+| **A32–A34** | Accessibility/TalkBack semantics, `48.dp` touch targets, full-res PNG/JPG export, experimental studios | **ROBOLECTRIC-PASS / COMPILE-VERIFIED**; **PHYSICAL-DEVICE-PENDING** |

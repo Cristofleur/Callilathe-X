@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CALLILATHE X — Owner's Field Manual (24.0-final)</title>
+  <style>
+    :root{color-scheme:dark;--bg:#141119;--panel:#211c27;--gold:#d8dc95;--text:#eee9e2;--muted:#c4bbc9;--line:#514858}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+    main{max-width:860px;margin:auto;padding:24px 16px 64px}
+    h1,h2{font-family:Georgia,serif;color:var(--gold);margin-bottom:.4rem}
+    .card,details{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:10px 0}
+    summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+    input{width:100%;padding:12px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;font-size:16px}
+    .meta{color:var(--muted);font-size:13px}
+    @media print{body{background:#fff;color:#000}.card,details{background:#fff;color:#000}.no-print{display:none}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="meta">MAGNUM OPUS · 24.0-final (versionCode 24) · OFFLINE SOURCE-VERIFIED MANUAL</div>
+  <h1>CALLILATHE X — Field Manual</h1>
+  <p>What to select, what to do, what should happen, and what to check when it does not. Bundled offline with the repaired 24.0-final APK (com.cristofleur.callilathe).</p>
+  <div class="card">
+    <strong>Repaired in 24.0-final</strong>
+    <ul>
+      <li>Fixed <code>ArmedCard</code> stacking bug (changed from <code>Box</code> to vertical <code>ColumnScope</code> with padding and spacing).</li>
+      <li>Corrected mislabeled chamber headers: <strong>EDITIONS &amp; REINCARNATION</strong>, <strong>FORM &amp; PHANTOM</strong>, <strong>DARKROOM SUPREME</strong>, <strong>TYPE ATELIER</strong>, and <strong>FIELD MANUAL</strong>.</li>
+      <li>Added contextual <strong>? Help</strong> icon in every chamber header, <strong>Field Manual</strong> on Threshold &amp; Command Drawer, and 4 disposable synthetic practice demos.</li>
+      <li>Form &amp; Phantom now displays the explicit empty state <em>"No shadows yet. Add a shadow to the selected layer."</em>, all 6 shadow add buttons in wrapping layout, Duplicate/Delete/Toggle/Detach, and clear image-selection note in Geometry.</li>
+      <li>Editions Studio separates 17th Proof controls from Reincarnation Diff, and separates Privacy Curtain switches, honest scope notice, Resume Shelf, and Archive of Evidence.</li>
+    </ul>
+  </div>
+  <div class="no-print"><input id="q" type="search" placeholder="Search shadow, proof, SVG, privacy, backup…"></div>
+  <h2>Three Golden Rules</h2>
+  <div class="card"><ol>
+    <li><strong>Project first:</strong> create or reopen an editable composition in Archive or Genesis.</li>
+    <li><strong>Layer second:</strong> select the exact image, text, or shape layer you want to edit.</li>
+    <li><strong>Preview, then preserve:</strong> inspect the result, save an editable project, and export a separate PNG/JPG/ZIP output.</li>
+  </ol></div>
+  <h2>Four Guided Practice Demos (Synthetic Assets Only)</h2>
+  <div class="card"><ol>
+    <li><strong>Demo 01 — 3000 × 3000 Album Cover</strong> (synthetic stage, arch frame, editable Bodoni title).</li>
+    <li><strong>Demo 02 — Transparent Cutout + Cast &amp; Contact Shadows</strong> (synthetic alpha emblem with interior circular hole).</li>
+    <li><strong>Demo 03 — Material Swatch → Live Editable Text</strong> (synthetic woven swatch + CALLILATHE title).</li>
+    <li><strong>Demo 04 — 17th Proof → Sibling Editions → Proscenium</strong> (synthetic cover with protected emblem &amp; signature).</li>
+  </ol></div>
+  <h2>Quick Troubleshooting</h2>
+  <details open><summary>Why did my opaque photo cast a rectangle shadow?</summary><p>Fully opaque photos have alpha = 255 in every pixel, so their silhouette is a rectangle. Use a transparent PNG, mask the subject in Dissection, or load Demo 02.</p></details>
+  <details><summary>Why can't I edit shape nodes when an IMAGE layer is selected?</summary><p>Node/Boolean edits only apply to SHAPE layers. You can still insert any shape preset in Form &amp; Phantom → GEOMETRY while an image is selected.</p></details>
+  <details><summary>What does Privacy Curtain actually protect?</summary><p>It hides private-restricted editions and redacts contact credits inside local presentation views in this app. It cannot protect files after you export or share them outside Callilathe X.</p></details>
+  <details><summary>How do I safely update or back up my projects?</summary><p>Never uninstall to fix an update error — install updates signed for <code>com.cristofleur.callilathe</code>. Use Preservation → Export Archive for personal project backups; an APK or source archive does not back up your artwork.</p></details>
+  <details><summary>Open Requirements Retained Honestly</summary><p>Physical-device checks (Galaxy S23 / A16 5G), sensor RAW/HDR/wide-gamut &amp; learned denoise research, neural semantic matting, and external fontTools validation remain open items documented in the Final Initiation Report.</p></details>
+</main>
+<script>const q=document.getElementById('q'),d=[...document.querySelectorAll('details')];if(q)q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();d.forEach(e=>{e.hidden=!e.textContent.toLowerCase().includes(t);if(t&&!e.hidden)e.open=true;});});</script>
+</body>
+</html>

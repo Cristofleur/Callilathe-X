@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.BuildEnvironmentProviderRobolectricTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T03:14:42.038Z" hostname="localhost" time="0.049">
+  <properties/>
+  <testcase name="current provider resolves permanent applicationId and runtime build fields" classname="com.example.BuildEnvironmentProviderRobolectricTest" time="0.045"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

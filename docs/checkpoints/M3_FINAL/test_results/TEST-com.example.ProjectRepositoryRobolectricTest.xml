@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ProjectRepositoryRobolectricTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T23:52:23.016Z" hostname="localhost" time="0.103">
+  <properties/>
+  <testcase name="persists 3000x3000 transparent project undo redo and full res transparent png bitmap" classname="com.example.ProjectRepositoryRobolectricTest" time="0.1"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

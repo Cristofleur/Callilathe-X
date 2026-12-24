@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.M2VestiaryRobolectricTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T00:52:17.173Z" hostname="localhost" time="8.503">
+  <properties/>
+  <testcase name="identicalDecodedArtworkPixelsAcrossAllWardrobesImportedAndNeutralLight" classname="com.example.M2VestiaryRobolectricTest" time="7.559"/>
+  <testcase name="auntieMameFriday317AmPmAndSafeBoundaryGating" classname="com.example.M2VestiaryRobolectricTest" time="0.075"/>
+  <testcase name="portableZipValidationSecurityCorruptSafeModeAndPersistence" classname="com.example.M2VestiaryRobolectricTest" time="0.244"/>
+  <testcase name="variationSeamstressAndChameleonGenerators" classname="com.example.M2VestiaryRobolectricTest" time="0.067"/>
+  <testcase name="constitutionTypographyFallbackContrastAuditAndChamberAliases" classname="com.example.M2VestiaryRobolectricTest" time="0.052"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

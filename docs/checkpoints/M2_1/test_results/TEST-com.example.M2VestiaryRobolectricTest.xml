@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.M2VestiaryRobolectricTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-21T03:14:28.032Z" hostname="localhost" time="13.747">
+  <properties/>
+  <testcase name="identicalDecodedArtworkPixelsAcrossAllWardrobesImportedAndNeutralLight" classname="com.example.M2VestiaryRobolectricTest" time="7.593"/>
+  <testcase name="auntieMameFriday317AmPmAndSafeBoundaryGating" classname="com.example.M2VestiaryRobolectricTest" time="0.075"/>
+  <testcase name="portableZipValidationSecurityCorruptSafeModeAndPersistence" classname="com.example.M2VestiaryRobolectricTest" time="0.242"/>
+  <testcase name="computeDiagnosticsReportsMissingFontsAndContrastIssues" classname="com.example.M2VestiaryRobolectricTest" time="0.049"/>
+  <testcase name="auntieMameEntranceOnlyScopesThresholdWithoutChangingStudio" classname="com.example.M2VestiaryRobolectricTest" time="0.041"/>
+  <testcase name="glyphCollectionCollectionTagsAndLegacyJsonBackwardCompatibility" classname="com.example.M2VestiaryRobolectricTest" time="0.046"/>
+  <testcase name="variationSeamstressAndChameleonGenerators" classname="com.example.M2VestiaryRobolectricTest" time="0.045"/>
+  <testcase name="counterpointGeneratesAllFourModesWithLocksAndReadability" classname="com.example.M2VestiaryRobolectricTest" time="0.036"/>
+  <testcase name="constitutionTypographyFallbackContrastAuditAndChamberAliases" classname="com.example.M2VestiaryRobolectricTest" time="0.038"/>
+  <testcase name="restoreSnapshotSelectiveScopesAndProtectsArmedElegance" classname="com.example.M2VestiaryRobolectricTest" time="0.039"/>
+  <testcase name="renderAdaptiveIconBitmapDrawsFelineVectorMarkPixels" classname="com.example.M2VestiaryRobolectricTest" time="4.993"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

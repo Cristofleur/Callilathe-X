@@ -1,0 +1,218 @@
+CALLILATHE X — authoritative N0 engineering intake. The following complete source documents are concatenated verbatim (not summarized). Upload this with the previously accepted workflow. All 34 acceptance tests and legacy feature requirements remain authoritative.
+
+
+========================================================================
+ORIGINAL SOURCE: START_HERE.md
+========================================================================
+# CALLILATHE X — Armed Elegance
+## Native Android development handoff · 001
+Owner: Cristofleur
+Date: December 17, 2026
+
+THE LABORATORY OF APPLIED VANITY, THE ORCHESTRATION OF FORM & THE TRANSMUTATION OF IMAGES.
+
+### What this is
+Consolidated design and development input for the private independently installable Android editor, formerly Content Compendium Studio. It contains the actual Edition 018 source and original handoff, the approved identity X production resources, and twenty individually rendered high-fidelity screen references. It is NOT a native app, compiled APK, tested editor or completed migration. Do not send private user assets to external tools or incur costs without permission.
+
+### Read in this order
+1. This document and BUILD_DIRECTIVE.md.
+2. legacy/Compendium_Studio_Master_Dossier.md — full parity register, known defects, planned/experimental functionality, A01–A34 acceptance suite and implementation stages. Preserve every requirement unless the owner deliberately approves a replacement.
+3. identity/IMPLEMENTATION_ATLAS.md, identity/tokens.json, identity/README.md and identity/QA.md.
+4. OPEN_ATLAS.html (extract the ZIP first), atlas-index.json and all 20 PNGs in atlas/. These are visual targets, not executable code. identity/Interface_Atlas.html is an interaction mockup only.
+5. legacy/content-compendium-v18.html and the original PWA ZIP. Audit actual source, behavior and project data structures before implementing parity.
+6. identity/android/ and identity/marks/ — launcher resource layers and authored vector masters. Device-check adaptive masks and small-size legibility.
+
+### Precedence and visual corrections
+Identity X replaces the old name, provisional warm-gray/gold theme and older branding only. The existing functional requirements and acceptance tests remain authoritative. The 20 renders interpret those requirements; if a render contradicts them, requirements win. Normalize inconsistent mockup headers, remove redundant branding and duplicate status labels, ensure correct artwork aspect ratio and crop/zoom numerical accuracy. Fix the Preservation mockup's incorrect 'To Edition 018' wording to 'Import from Edition 018'. Its example storage numbers, checkpoint counts and integrity statuses are placeholders, never real claims. Do not use an album cover thumbnail as a substitute for a live renderer. Its reference portraits and project names are design samples, not actual owner work. Use an undistorted checkerboard only for alpha preview; exclude it, all tool guides, selection marks, UI and textures from output unless explicitly inserted as artwork.
+Identity: feline noir #100D14, venom violet #4C23E6, imperial aubergine #39234F, arterial magenta #C00065, poison gold #D8DC95, pallid platinum #C5C2C8, tarnished brass #97845B, antique ivory #E7D7B5. Functional stage #211F21; use contrast-tested light text and non-color state cues. Use exact approved feline mark and wordmark; vector masters are first authored interpretations. The reference typography is not a finished font. Interim licensed fonts are bundled; acquire specified target families and retained license notices before finalizing. Custom font imports remain independent of brand typography.
+
+### Native implementation order (contract)
+- N0 source audit, traceability matrix, build environment/tool selection and scope. Confirm actual native APK build capability before choosing a builder. No bare WebView final.
+- N1 local-first Kotlin/Compose vertical slice (proposed stack): project schema, immutable asset store, renderer, fixed viewport, transparent document, photo/font import, text/image layers, transforms including stationary independent crop, undo/redo, save/reopen, 3000px PNG alpha export. Run P0 acceptance on both target Samsung models.
+- N2 migrate every existing feature and persisted record from Edition 018: all blends, typography, masks, optical and chromatic controls, layers/group actions, material vault/foundry, pages/variants, export and preservation. Perform source-to-native traceability with test evidence; no unapproved deletion of capabilities.
+- N3 advanced planned features: semantic subject segmentation and bulk removal, local color/object isolation, advanced darkroom, true pixel zoom, advanced typography, material tiling and other master-dossier backlog. Evaluate on-device model performance, licenses, privacy, RAM and storage. Keep honest manual/color-key fallback. Do not label pixel color matching as semantic AI.
+- N4 finalize visual polish, accessibility, font family assets, device performance and data migration. Run A01–A34 plus 5 real commissions. Deliver owner-controlled installable signed APK, full buildable source, test records and release/known-issue notes. AAB optional for later store distribution.
+
+### Nonnegotiable acceptance
+Stationary live canvas during edits; crop without translating or scaling retained image pixels; separate viewport navigation from layer transforms; transparent new canvas and export; font batch imports (100 and 300+) survive restart, support actual family metadata and searchable lazy previews; original files never overwritten by masks/recolor; deep zoom with accurate source coordinates; independent color rules; all existing functions preserved; portable full-library archives with rollback; no compulsory cloud, account or payment. The parent Content Compendium stays separate.
+
+### Verification status
+All 20 source PNGs decode. Prior identity assets, mockup JS syntax and archives passed static checks; actual browser rendering was not verified. Native compiler, build, runtime rendering, Android UI layout, migration, AI quality and real-device performance remain untested. Do not imply these gates are passed because a screenshot exists.
+
+
+========================================================================
+ORIGINAL SOURCE: BUILD_DIRECTIVE.md
+========================================================================
+# Builder directive — paste into the chosen native development environment
+
+You are implementing CALLILATHE X — Armed Elegance, a private Android design and image-editing instrument for Cristofleur. Read START_HERE.md, the complete legacy Master Development Dossier, identity implementation atlas, tokens and all 20 corresponding screen PNGs. Audit the actual Edition 018 source before changing anything. The new brand supersedes the old visual direction but not the feature register. Do not generate a static lookalike or use screenshot images as the functional interface.
+
+First, report whether your environment can create, compile and export a native Android APK and buildable source. If not, stop and propose a native-capable path; do not silently produce a browser wrapper. No paid service, external model or public publishing without authorization. Propose Kotlin/Jetpack Compose, a versioned model and persistent local storage, a CPU/GPU renderer abstraction, native document/photo pickers and background jobs. Verify dependencies, target device support and licenses when choosing them. Use the existing code as parity evidence, not proof of correctness.
+
+Produce a requirement-to-source-to-native-test traceability matrix using the entire existing register and A01–A34. Mark each entry not implemented, implemented untested, test failed, or verified with actual evidence. Preserve unknown archive fields and provide dry-run migration with report/checksums/conflicts/rollback. Do not compromise the fixed artboard, exact independent crop, or persistence to chase decorative UI. Render preview in a fixed viewport while tool drawers scroll independently; use explicit full-screen focus with restoration. Export composition using full-resolution model, never the UI/view snapshot. Implement font imports atomically and test hundreds of files; avoid loading every glyph/font/bitmap at once.
+
+Start with the N1 vertical slice, then test on Galaxy S23 and Galaxy A16 5G; report exact build hash, environment, observed results, failures and limitations. Only then extend to full parity and planned features. Semantic removal requires an evaluated on-device or author-approved cloud model, optional consent and transparent fallback. Manual and color-key paths must remain usable. No unsupported controls pretending to work. At every stage preserve original assets and undoable edit state. Deliver source, dependency/license inventory, native build instructions, APK under owner-controlled signing, migration tooling, and acceptance evidence. Do not claim complete until the owner can perform the real commissions.
+
+
+========================================================================
+ORIGINAL SOURCE: legacy/Compendium_Studio_Master_Dossier.md
+========================================================================
+# CONTENT COMPENDIUM STUDIO
+## Master Development Dossier 001 · Native Android Incarnation
+**Owner and creative authority:** Cristofleur  
+**Baseline:** Edition 018, December 15, 2026  
+**Purpose:** Engineering handoff for Google AI Studio or another Android development environment.  
+**Release status:** Prototype; not a certified production application.
+
+## 1. Mandate and scope
+The Content Compendium is the parent institution for content planning, preparation, production, distribution and archival evidence. Content Compendium Studio is its visual creation instrument. Do not collapse the parent institution into the editor or build the planning dashboard at the expense of editing. Deliver an independently installable Android application for personal use, initially targeting Cristofleur's Samsung Galaxy S23 and Galaxy A16 5G. Preserve editable projects, original assets and the user's creative authority. No compulsory subscription, cloud upload, AI service or account for local editing. Do not purchase services or publish publicly without authorization.
+
+**Governing interaction law:** Never make the artist lose sight of the artwork in order to change it. Every active visual adjustment must have a continuously visible, live artwork or selected-asset preview. The main workstation must prioritize canvas space, not a wall of controls. Full-screen library browsing is an intentional exception; return to the exact editing state afterward.
+
+## 2. Evidence and status conventions
+- V: specifically verified test, not a blanket certification.
+- I: implementation indicated by source or historical build record; functionality must still pass acceptance tests.
+- C: known correction or user-reported deficiency; regression test mandatory.
+- P: planned requirement not confirmed implemented.
+- X: experimental; feasibility, performance and licensing must be evaluated.
+
+Sources: conversation development ledger for editions 001–018; Cristofleur's December 14 feedback and December 15 recovered 5:19 recording transcript; actual supplied Edition 018 standalone HTML and deployment ZIP. In this handoff, the HTML was inspected for function and control inventory, all three embedded scripts passed Node syntax checks, and the six-file ZIP passed archive integrity checks. This is static evidence only. No comprehensive browser/device interaction tests have been run in this handoff. Earlier reported tests for 001, 002 and 012 are historical reports, not independently rerun here. Do not infer feature correctness from function names or button labels. The complete source is supplied for deeper code-level review and parity mapping.
+
+## 3. Architecture and delivery target
+Prefer native Android UI (Kotlin and Jetpack Compose are a proposed implementation path, not a mandatory dependency). Retain the HTML editor as reference and fallback. Do not deliver a bare WebView wrapper as the final native product. A temporary hybrid migration is permissible only if explicitly disclosed and approved. Separate domain model, render engine, input/gesture controller, asset repository, project persistence, import/export and UI. Use a versioned project schema with stable IDs; transforms, layer order, masks, color operations and effect parameters remain editable. Source imagery stays immutable. Render previews at appropriate resolution; export at requested full resolution with alpha. Use native file/photo pickers, scoped storage, app-private storage and user-initiated portable backup/export. Support cancellation, progress and error handling for expensive jobs. Evaluate GPU acceleration, tiled rendering and background workers where appropriate; never block the UI on full-resolution pixel loops. Do not silently downsample source assets. Avoid eagerly loading hundreds of fonts and bitmaps. Deliver source, build instructions, dependency/license list, migration utility, signed installable APK (signing keys remain under owner control), test evidence and release notes. AAB is optional for later store distribution. Verify current builder capabilities before choosing the tool; native code support and import/export limits may vary. No assumption that Google can directly import the ZIP or generate all required native features.
+
+## 4. Visual constitution and screen behavior
+Name: CONTENT COMPENDIUM STUDIO. Provisional interface palette Aurum Cinereum: stage #191816; ground #24211E; panels #302D29; boundaries #514A40; golden primary lettering/icons #DFBD79; secondary #B9AD9B. Warm grayscale, not purple; compact professional iconography, no persistent rows of oversized pill buttons. Use contrast-checked controls and accessible touch targets; selected/disabled states must remain legible. Apoc Sans desired for system text, subject to user supplying a licensed file and confirming embedding rights. Use a fallback until then. Header wordmark and department typography remain unapproved. Do not bundle commercial font files without permission. Existing provisional astral-thorn icon is not final. GoDaddy Studio/Content Creator is the main interaction reference; Bazaart for masking and compositing; Adobe Express for quick actions and contextual tools; Lightroom for photographic adjustments. Borrow organizational principles, not proprietary graphics or exact clones.
+
+Top toolbar: add text, add photo, add shape, undo arrow, redo arrow, export/share symbol (square with outward arrow), hamburger. Use symbols with accessibility labels and optional tooltips. Canvas icon is a square; layer icon is stacked layers. Main stage fills remaining screen; no global page scrolling while editing. Hand icon toggles viewport navigation versus layer movement. Pinch zoom and pan, fit, zoom in/out, focus and fullscreen. Deep pixel-level zoom (at least existing 4000% fitted-view target, subject to stable rendering). Keep gestures separate from artwork transformations. Bottom toolbar: Transform, Type, Blend, Adjust, Effects, Layers, contextual Crop/Mask when relevant. Compact drawers or popups with independent scrolling; no adjustment hiding its target. Prefer overlay or bounded bottom sheet that avoids unexpected canvas repositioning; allow expanded focused asset editor with fixed preview. Preserve selected layer, zoom, pan, active page and undo history when switching tools. Layer selector dropdown/drawer includes forward/back, duplicate, delete, hide, lock and group actions. Save/open/recovery are in Files, not permanently visible. Hamburger categories: Composition; Creative Laboratories; Libraries; Files/Preservation; Settings. All color actions have one Color Lab entry. Background canvas controls belong to Composition; background removal accessible from selected image/dissection and Color Lab where appropriate. Font Foundry and Material Vault each have dedicated full-height pages, plus quick searchable selection inside editor. Provide horizontal font quick-select or searchable compact dropdown without requiring endless scrolling. Native keyboard, portrait/landscape, system insets, back navigation and accessibility must be tested.
+
+## 5. Functional parity register by edition
+All entries below are I unless explicitly C/P/X. Earlier implementations are prototypes, not acceptance evidence. Preserve each capability or document a deliberate approved replacement.
+
+### 001–003 · Composition Studio
+Create custom dimensions, presets (square, story, portrait, landscape, album cover), transparent initial canvas, optional solid background; import images, text, shapes and TTF/OTF/WOFF/WOFF2 where supported; editable layers; PNG with alpha, JPG and editable projects; undo/redo; local autosave/recovery. Drag position, corner resize, proportional/unrestricted sizing, precise width/height/X/Y, rotation handle, skew, flip H/V, fit/fill/center, snap to canvas edges, hide/lock, duplicate, rename, reorder/delete. Sixteen blends: Normal, Multiply, Screen, Overlay, Darken, Lighten, Color Dodge/Burn, Hard/Soft Light, Difference, Exclusion, Hue, Saturation, Color, Luminosity. Opacity; brightness, contrast, saturation, hue, grayscale, blur; gradient text/fills, shadows, outlines, ellipse/diamond/rounded rectangular masks. C: true perspective/mesh distortion not yet complete; preserve layer proportions on crop.
+
+### 004 · Chromatic Laboratory & Permanent Atelier
+Sample source colors, replacement hex, tolerance, softness, strength, regional rectangular selection, multiple independently editable color rules. Modes: preserve tonal detail, flat replacement, relative shift, selective transparency. Non-destructive color treatment. Named reusable palettes, editable swatches, materials vault and alternate composition snapshots. Semantic object selection remains P/X: matching pixels is not recognizing a particular object. Add localized polygon/brush mask integration so identical colors on different objects can be edited independently.
+
+### 005 · Foundry and paragraph typography
+Search imported fonts, alphabetical sorting, favorites/recent, live custom preview text and size, batch import, deduplication, pagination, library backup/restore. Text box width, wrapping, left/center/right/justify, line/letter/paragraph spacing, upper/lower/title case, bold/italic, underline/strike/overline, reset formatting, font size, fill, gradient, shadow and outline. C: imports previously caused restarts on Samsung; filename-based search is insufficient. P: parse actual font family/style metadata; weight/italic linking, collections/tags, font pairings, text presets, typography auditioning, authentic kerning/ligatures, optical margins, columns, vertical alignment and rich text ranges. Never synthesize a font variant without indicating it. Test hundreds of fonts with lazy previews.
+
+### 006 · Dissection and Material Alchemy
+Non-destructive erase/restore brushes, adjustable size/softness, polygon selection keep/remove inside, feather, inversion, undo stroke/clear mask, original asset preservation. Material treatments: duotone, simulated metallic tonal mapping, posterization, negative, threshold, vignette, grain; independent shadow/highlight inks, intensity and levels. Apply/cancel with focused preview. P: intelligent subject masks, edge refinement, selection by object and background removal beyond color key.
+
+### 007 · Optical Laboratory
+Master RGB plus red/green/blue curves, five fixed horizontal control points with linear interpolation, exposure, shadows/highlights, black/white point, temperature, tint, vibrance, sharpening, threshold cutoff, halftone/dot size, three-ink gradient map, intensity, before/after, reset. Existing preliminary recipes: Nocturnal Velvet, Silver Gelatin, Arterial Print, Acid Editorial, Newsprint. Reduced preview and full-resolution rendering intent. P: freely placed spline points, LUT import, localized grading, advanced photographic processing (see backlog).
+
+### 008 · Typographic Sorcery
+Straight, curved/arched, circle, wave and vertical text; curvature, radius, frequency, amplitude, letter rotation, stretch and slant; individual character scale, X/Y displacement, ink, opacity and rotation. Unicode cabinet (Basic Latin, supplement, punctuation, symbols, dingbats, private-use, hex insertion), reusable treatments Halo/Procession/Serpent/Arch. C: character-based drawing can break kerning/ligatures and show fallback glyphs. P: true font cmap/glyph coverage and alternate glyphs, freeform Bézier paths, mesh/warp, text-on-path controls, optical kerning, paired fonts and institutional classification.
+
+### 009 · Multiplication Engine
+Multipage documents, independent sizes, names/order, duplicate/delete, shared fonts, editable book save/open, reusable master, six chromatic slots on background, text/shape fills, gradient endpoints, outlines, shadows and image recoloring rules. Generate independent editable colorways from multiple palettes; unassigned elements unchanged. Batch PNG ZIP, contact sheets, collection autosave/backups. P: linked master descendants with optional overrides, named replaceable photo/text variables, spreadsheet-driven batch creation, PDF multipage export and batch JPG/resizing/watermarking. Per-page histories added later; verify.
+
+### 010 · Sovereign Workshop
+Multi-layer selection, named organizational groups, collective move/scale/rotate around center, lock exclusions, collective opacity/visibility/duplicate, align left/right/top/bottom/center, distribute three or more, named brand kits (font/palette), reusable standard layer effect stacks, text substitution and image replacement retaining placement/dimensions, backup/restore. P: real nested compositing groups, isolation blending, complete advanced effect-stack capture, institutional logos/assets/templates and whole-document color management.
+
+### 011–013 · Touch, Integrity, Incarnation
+Canvas/Layers/Setup/Focus modes, pinch zoom and pan, Hand, fit, fullscreen, landscape, larger targets. Complete archive for projects/fonts/materials/palettes/kits/effects and other stores, two rolling checkpoints, one-minute interval, session page undo/redo, structural validation, storage quota/diagnostics, cache budgets and manual release, request persistent storage. PWA icon, manifest, service worker, install control and offline caching. C: actual offline install, full backup restore and memory performance not comprehensively verified; undo history not persisted across app closure. P: native persistence and migration, crash-safe atomic transactions, disk-backed history, version rollback/upgrade, accessible diagnostics, full archive coverage.
+
+### 014–015 · Living Atelier and Gesture Engine
+Stationary workspace/independent scrolling, fixed lab previews; transparent start and dimensions first; eyedropper; extract up to seven dominant image colors; asset categories/search/reclassification; font import optimizations; color/edge-connected background removal. Four independent crop edges clipping in place, direct gold handles aware of rotation/flip/skew, original retained. Deep zoom 4000% fitted, masking Hand mode, brush down to 0.05% shorter dimension, feather/undo/fit. C: previous cropping stretched image; phone font import restarts; earlier workspace too small and scrolling lost artwork. C: magnified mask uses reduced-resolution preview; true source-pixel inspection outstanding. Color-based background removal must not be advertised as AI.
+
+### 016 · Chromatic Authority
+Eight HSL families red/orange/yellow/green/aqua/blue/purple/magenta; hue/saturation/luminance, adjustable center and width; three-way shadow/midtone/highlight ink and strength; harmony generation from custom anchor (complementary, analogous, triadic, split-complementary); named reusable treatments, before/after and fixed preview. P: palette locking, full archive inclusion for treatments, automatic colorways from new recipes, movable visual range boundaries, selective mask integration and gradient extraction.
+
+### 017 · Material Cabinet
+Procedural Paper, Grain, Velvet, Brushed Metal, Weave, Halftone, Marble; ground/surface inks, detail, intensity, repeatable seed; 512px raster generation, save to vault or insert overlay. Custom collections, tags, search name/tag/collection, favorites, rename/reclassify, thumbnails and multi-import. Overlay as editable independent layer with transform, opacity, blend, crop, mask, recolor, grade and order. P: live overlay preview, independent tiling scale/offset/rotation, seamless repeat, nested folders, scalable procedural textures and higher-resolution rendering. Proposed packs (not bundled): Velvet Necrosis, Noble Corrosions, Paper Remembers, Optical Sins.
+
+### 018 · Architecture of Command
+Rename Studio; icon-based top toolbar, hamburger categories, bottom contextual toolbar, larger stage, warm gray/gold theme, unified Color Lab, full-height Vault and Foundry, preserved gestures. C: bottom sheet changes displayed canvas size; verify stable visual anchor and layout. P: quick font carousel, licensed Apoc Sans, custom wordmark, final icons, interface atlas approval. All newly reorganized pathways must be regression tested; no disconnected or unreachable tools.
+
+## 6. Backlog beyond parity (not implemented unless independently demonstrated)
+**P0 essential usability/stability:** stationary stage; direct crop no shift; dependable font import and persistence; live adjustment preview; native photo/file picker; pixel zoom; mask erase/restore; transparent defaults/exports; accessible compact navigation; backup/migration; robust offline behavior. Correct these before adding speculative features.
+
+**P1 Darkroom:** clarity/microcontrast, texture, dehaze, luminance/chroma noise reduction, selective sharpening, refined film grain, vignette and lens distortion, chromatic aberration (correction and creative effect), local exposure/color, radial/linear gradient masks, brush masks, independently adjustable effect stack, film-inspired recipes and LUT import, histogram and clipping indicators, RGB curves with free points. RAW/DNG decoding and color management are desired feasibility items; do not claim Lightroom parity without tests. Support EXIF orientation and explicit sRGB export baseline; investigate wide gamut/HDR.
+
+**P1 Intelligent Instrument:** automatic foreground/subject/background segmentation; tap/select specific object; multi-subject selection; refine edges including hair and translucent details, erase/restore, feather, decontamination and transparent PNG. Prefer privacy-preserving on-device model if feasible; benchmark low-memory Samsung; optional downloadable model with explicit storage/network disclosure. Batch background removal: multi-select images, progress/cancel, per-item failure reporting, independent transparent PNGs and ZIP, original images untouched. Color-key fallback always available. X: automatic semantic isolation, high-quality matting, AI inpainting/object removal, generative expansion, upscale; do not silently upload private imagery or require paid AI. If unavailable, retain honest manual fallback.
+
+**P2 professional creation:** vector paths/custom shapes, mesh/perspective, group masks, gradient editor with multiple stops, texture overlay live previews and tiling, freeform typographic paths, actual glyph explorer, font metadata and pairing collections, reusable component masters, multipage PDF, batch resizing/recoloring, template variables, contact sheets, export quality controls, custom keyboard shortcuts, institutional collections, interface personalization and optional high-contrast mode. Preserve every earlier ambition, but avoid promising speculative features in first native release.
+
+**Parent Compendium (separate integration):** Works, Workroom, Finals, Schedule, Campaigns, Grid Lab, Profile Lab, Trial Lab, Archive, content preparation and distribution. Studio should expose portable project IDs/assets and export/share integrations; no automatic public posting without authorization. Consider future video editing separately. Do not make this parent dashboard a dependency of the editor.
+
+## 7. Data, migration and preservation
+Inspect exact Edition 018 project and complete archive formats and browser/IndexedDB keys. Document field-by-field migration, including image/font data, masks, color rules, optical and HSL treatments, glyph edits, pages, masters, palettes, materials/tags/collections/favorites, kits, effect stacks, presets and recovery. Preserve unknown fields for forward compatibility. Never discard an unrecognized record silently. Include dry-run report, schema/version, checksums, conflicts/duplicates, rollback and portable export. Use app-private storage plus explicit export through Android's storage framework. Local-first does not mean backups are automatic across devices. Provide visible storage usage and safe cache cleanup that cannot delete originals. Test importing the actual user's exported archive only when provided; do not assume it exists. Treat fonts and client photographs as private and potentially licensed; no public bundling. Preserve source resolution and alpha. Export originals and editable data as well as flattened outputs.
+
+## 8. Acceptance protocol (all tests required; none marked passed merely by this dossier)
+Use real Samsung S23 and A16 5G where available; record Android version, device/storage state, build hash, test assets, expected vs actual, screen recording/log, pass/fail and defects. Use synthetic or consented fixtures. Run cold/warm launch, offline and after process death. Re-run critical suites after every change. Suggested performance targets are provisional: smooth touch feedback, no ANR or unexplained restart, responsive preview during slider movement; measure latency and memory instead of inventing benchmarks.
+
+| ID | Acceptance test | Required outcome |
+|---|---|---|
+| A01 | New document, custom 1080x1350, 3000x3000 | Correct dimensions, transparent blank, no unwanted background |
+| A02 | Import JPG/PNG with alpha and EXIF orientation | Correct image, alpha, orientation, preserved original |
+| A03 | Drag, rotate, resize, flip, skew, fit/fill | Accurate transform and export parity; locks respected |
+| A04 | Crop each edge on rotated/flipped/skewed image | Remaining pixels stationary, no stretching, undo restores |
+| A05 | Pinch/pan/Hand and 4000% fitted zoom | No accidental layer movement, accurate coordinate mapping, source detail |
+| A06 | Every adjustment panel at phone size | Live target always visible; no whole-page scroll or inaccessible controls |
+| A07 | All sixteen blends and opacity | Correct against known pixel references, export matches preview |
+| A08 | Font import batch 100 then 300+, duplicate/bad font | No restart; alphabetical searchable metadata; lazy previews; graceful rejection |
+| A09 | Text wrapping/alignment/spacing and style variants | Correct layout, stable baseline and export; no clipping |
+| A10 | Curved/vertical/wave text and per-character editing | Stable placement, editability, expected Unicode handling |
+| A11 | Glyph cabinet and unsupported glyph | Correct coverage or clear fallback; no silent replacement |
+| A12 | Sample colors from zoomed/rotated image | Correct source/composite sampling mode and alpha handling |
+| A13 | Recolor red object beside same-color object | Regional/mask isolation, detail preserved, reversible multiple rules |
+| A14 | HSL channels and tonal grading | Expected hue wrap, neutral colors preserved, no unexpected cross-channel shifts |
+| A15 | Extract palette, harmony, save and recall recipe | Distinct useful colors, exact saved values, portable backup |
+| A16 | Erase/restore/feather/polygon mask at deep zoom | Accurate coordinates, non-destructive, undo and cancel |
+| A17 | Color-key and future AI background removal | Transparent output, honest mode labels, edge refinement, original unchanged |
+| A18 | Optical curves, gradient map, filters, presets | Correct channels, reset/compare, preview/export consistent |
+| A19 | Material generation and overlay | Seed repeatability, opacity/blend/transform, save/reopen |
+| A20 | Vault search/tag/favorite/rename and 100+ assets | Persistent metadata, thumbnails, no duplicate unintended imports |
+| A21 | Multipage reorder, duplicate, differing sizes | Independent content, stable IDs, page undo, full book recovery |
+| A22 | Master palette slot generation | Assigned colors only change; master preserved; editable variants |
+| A23 | Batch export and contact sheet | Correct count/names/dimensions/alpha, valid ZIP; cancel/failure report |
+| A24 | Groups, align/distribute, collective transforms | Stable bounds, locked layers untouched, independent undo |
+| A25 | Replace image/text, apply kit/effect stack | Placement retained, intended settings preserved, no unintended mutations |
+| A26 | Save/reopen, process death, recovery checkpoints | Accurate project and selection restoration; no data loss |
+| A27 | Complete archive round trip including new presets | All record classes restored; checksum/conflict report |
+| A28 | Migrate Edition 018 backup to native | Visual and structural parity or explicit unsupported-field report |
+| A29 | Large multi-image project and repeated edits | No unexplained termination; measured memory and latency; cancel works |
+| A30 | Install APK, relaunch, airplane mode, upgrade | Core local tools work offline; libraries survive upgrade |
+| A31 | Permission denial, corrupt file, low disk | Clear recoverable errors; no destructive changes |
+| A32 | Accessibility, keyboard, rotation, back | Readable controls, touch targets, no lost project or covered artwork |
+| A33 | Export high-resolution PNG/JPG | Exact dimensions, correct transparency or deliberate matte, no guides/UI |
+| A34 | Future batch AI and Darkroom capabilities | Separate test suite for quality, privacy, model size and performance |
+
+### Five real commissions before release
+1. Editorial: imported custom typeface, paragraphs, image compositing, transparent export.
+2. Chromatic Apparition: selective recolor of separate objects and coordinated alternatives.
+3. Sonic Artifact: 3000px album cover with optical grading, typography, texture and export.
+4. Client Document: multipage readable layout, branding and export (PDF if implemented; otherwise explicitly outstanding).
+5. Proliferation: master with at least six variants, batch PNG archive, contact sheet and restoration.
+The owner must be able to finish each applicable commission without returning to another editor for its promised core operations. A successful compile does not satisfy this gate.
+
+## 9. Interface atlas to be rendered and approved
+20 plates: 01 icon/launch; 02 project library; 03 dimensions/new composition; 04 main workstation; 05 hamburger; 06 layers; 07 transform/crop; 08 typography; 09 Foundry; 10 Color Lab; 11 selective recolor; 12 Darkroom; 13 Dissection; 14 automatic background removal; 15 Vault; 16 Material Foundry; 17 multipage; 18 export; 19 preservation/settings; 20 personalization. Use consistent Android proportions, warm gray/gold and compact iconography. Supply normal, selected, expanded, empty, error/loading states for critical screens; specify interactions separately from rendered images. Mockups are visual references, not executable proof. Owner approval required before freezing visual tokens. No atlas images have been generated in this handoff.
+
+## 10. Implementation order and release gate
+Stage 0 inspect supplied source, produce traceability table mapping each requirement to actual functions/data formats and tests; identify missing/broken pathways. Stage 1 native shell + project model + renderer + persistence + migration. Stage 2 main editing, gestures/crop, typography/Foundry and export. Stage 3 parity for all color, masking, optical, materials, multipage and workshop departments. Stage 4 Darkroom and intelligent segmentation, staged by feasibility. Stage 5 interface atlas implementation, performance/accessibility and real commissions. Deliver an installable private APK after core acceptance; optional advanced features may ship later with explicit status. Never replace tested behavior with a placeholder. Report unsupported features, dependencies, external costs and deviations before proceeding. No silent redesign or data loss.
+
+## Appendix A · Established palette data
+The Drowned Aristocrat: #173132 #5B6E72 #643444
+
+The Botanical Narcotic: #7A5B85 #6F9190 #68C8A3 #66C875
+
+The Beautiful Offense: #020100 #5A5B9E #909986 #E83332
+
+The Poisoned Bloom: #A6B8A0 #8D749E #E10A45 #D94F70 #B04AF8
+
+The Nocturnal Alchemist: #0A0816 #7872BA #342336 #3F314A #C8C693 #34369B
+
+The Carnivorous Appetite: #E99D25 #D35F30 #B20101 #6A0112 #331024 #B2D99E
+
+The Arterial Garden: #66C875 #E83332 #BC0105 #6A0112 #040011
+
+These are established named palettes, not mandatory mappings to particular institutions. Verify the actual saved library and retain user-created variants.
+
+## Appendix B · Builder instruction (copy into the development environment)
+You are implementing Content Compendium Studio, a private native Android visual creation instrument for Cristofleur. Read this entire dossier and inspect the supplied Edition 018 source and PWA package before writing code. Create a capability traceability matrix with existing source evidence, proposed native implementation, acceptance test and current status. Do not invent a pass. Preserve the established functions and editable data, fix the documented usability defects, and clearly separate future and experimental capabilities. Prefer native Android over a browser wrapper; if a dependency or feature cannot be supported, explain the limitation and propose a staged solution. Keep artwork visible during all visual editing, consolidate Color Lab, use compact icon-based controls, and keep fonts/assets/projects local by default. Do not embed unlicensed fonts, upload user assets, incur charges or publish publicly without approval. First produce a small working native vertical slice: transparent canvas, native photo/font import, editable text/image layers, fixed live stage, independent crop, undo/save/reopen and full-resolution PNG export. Test it on the target devices before expanding. Then implement parity in tracked milestones, migrate archives, and complete acceptance tests. Return buildable source, APK installation instructions, test report and a precise outstanding-work register. An attractive mockup or successful compile alone is not completion.
+

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.FinalInitiationComposeUiTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-24T07:28:34.990Z" hostname="localhost" time="10.141">
+  <properties/>
+  <testcase name="editions17thProof_correctHeaderAndZeroOverlapAndGenerates" classname="com.example.FinalInitiationComposeUiTest" time="7.628"/>
+  <testcase name="formPhantomShadow_emptyStateThenAddCastDuplicateAndDelete" classname="com.example.FinalInitiationComposeUiTest" time="0.526"/>
+  <testcase name="formPhantomGeometry_correctHeaderExplainsImageSelectionAndSeparatesSvg" classname="com.example.FinalInitiationComposeUiTest" time="0.381"/>
+  <testcase name="editionsEvidence_compact320dpAndLargeFontScale_zeroOverlap" classname="com.example.FinalInitiationComposeUiTest" time="0.272"/>
+  <testcase name="fieldManual_offlineSearchAndExportsAndSyntheticAlphaDemo" classname="com.example.FinalInitiationComposeUiTest" time="0.838"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

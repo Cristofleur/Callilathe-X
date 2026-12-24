@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.Edition018AndBatchExportTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-21T00:52:26.056Z" hostname="localhost" time="0.585">
+  <properties/>
+  <testcase name="dry run inspection and transactional import preserve edition 018 projects palettes and extra fields" classname="com.example.Edition018AndBatchExportTest" time="0.417"/>
+  <testcase name="batch zip export writes valid png archives and contact sheet renders cleanly" classname="com.example.Edition018AndBatchExportTest" time="0.161"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

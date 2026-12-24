@@ -1,0 +1,115 @@
+<resources>
+    <string name="app_name">Callilathe X</string>
+    <string name="n0_phase_badge">PHASE N0 · NATIVE FOUNDATION</string>
+    <string name="n0_title">CALLILATHE X</string>
+    <string name="n0_subtitle">The Laboratory of Applied Vanity, the Orchestration of Form &amp; the Transmutation of Images</string>
+    <string name="n0_status_heading">Foundation Status</string>
+    <string name="n0_status_body">Compilable native Kotlin &amp; Jetpack Compose shell established. Awaiting the Armed Elegance dossier, functional specification, and 20 visual references prior to constructing the editor.</string>
+    <string name="n0_runtime_heading">Runtime &amp; Compatibility Profile</string>
+    <string name="n0_offline_guarantee">Offline-first · Zero cloud accounts or paid APIs</string>
+    <string name="n0_icon_accessibility">Callilathe X foundation emblem</string>
+    <string name="n0_label_architecture">Architecture</string>
+    <string name="n0_label_application_id">Application ID</string>
+    <string name="n0_label_version">Version</string>
+    <string name="n0_label_sdk_range">Android SDK Range</string>
+    <string name="n0_label_current_host">Current Host</string>
+    <string name="n0_value_version">%1$s (%2$d)</string>
+    <string name="n0_value_sdk_range">minSdk %1$d · targetSdk %2$d</string>
+    <string name="n0_value_host">%1$s · API %2$d (%3$s)</string>
+
+    <string name="threshold_edition_tag">X — ARMED ELEGANCE</string>
+    <string name="threshold_tagline">THE LABORATORY OF APPLIED VANITY,\nTHE ORCHESTRATION OF FORM\n&amp; THE TRANSMUTATION OF IMAGES.</string>
+    <string name="threshold_enter_cta">ENTER THE LABORATORY</string>
+    <string name="threshold_resume_cta">RESUME LAST COMPOSITION</string>
+
+    <string name="archive_title">ARCHIVE</string>
+    <string name="archive_search_hint">Search projects</string>
+    <string name="archive_empty_title">NO COMPOSITIONS YET</string>
+    <string name="archive_no_matches">NO MATCHING COMPOSITIONS</string>
+    <string name="archive_empty_body">Create a 3000 × 3000 transparent composition or import assets offline inside Genesis.</string>
+    <string name="archive_new_composition">NEW COMPOSITION</string>
+
+    <string name="genesis_title">GENESIS</string>
+    <string name="genesis_title_label">TITLE</string>
+    <string name="genesis_title_hint">After the Hour</string>
+    <string name="genesis_dimensions_heading">CANVAS DIMENSIONS</string>
+    <string name="genesis_transparent">TRANSPARENT</string>
+    <string name="genesis_solid">SOLID</string>
+    <string name="genesis_ground_ink">GROUND INK</string>
+    <string name="genesis_create_cta">CREATE COMPOSITION</string>
+
+    <string name="foundry_title">FONT FOUNDRY</string>
+    <string name="foundry_search_hint">Search fonts</string>
+    <string name="foundry_import_cta">IMPORT FONTS</string>
+
+    <string name="workstation_no_layer_selected">Select a layer on stage or add an image or type layer above.</string>
+    <string name="workstation_layer_locked_hint">Layer is locked. Unlock in Layers to transform or crop.</string>
+    <string name="workstation_crop_image_only">Independent edge cropping applies to image layers.</string>
+    <string name="workstation_crop_hint">Drag yellow edge handles or adjust steppers — retained pixels stay stationary.</string>
+    <string name="workstation_no_text_selected">Select a text layer or create one below.</string>
+    <string name="workstation_layers_empty">No layers yet. Add a Photo or Type layer from the top bar.</string>
+
+    <string name="bay_no_layer_selected">Select a layer on stage or add a Photo, Type, or Shape layer.</string>
+    <string name="bay_crop_images_only">Independent edge cropping applies to image layers.</string>
+    <string name="bay_type_select_hint">Select a type layer or create one below.</string>
+    <string name="layers_empty_hint">No layers yet. Add a Photo, Type, or Shape layer to begin.</string>
+
+    <string name="export_transparent_alpha">Transparent Background (PNG Alpha)</string>
+    <string name="export_preserve_alpha">Preserve Transparency (RGBA Alpha)</string>
+    <string name="export_alpha_rgba">PNG keeps transparent pixels cleanly</string>
+    <string name="export_alpha_flattened">PNG composites solid ground background</string>
+    <string name="export_cta_png">EXPORT FULL-RES PNG</string>
+
+    <string name="tool_transform">Transform</string>
+    <string name="tool_type">Type</string>
+    <string name="tool_blend">Blend</string>
+    <string name="tool_color">Color</string>
+    <string name="tool_chromatic">Isolate</string>
+    <string name="tool_darkroom">Darkroom</string>
+    <string name="tool_dissection">Dissect</string>
+    <string name="tool_layers">Layers</string>
+    <string name="tool_export">Export</string>
+
+    <string name="preservation_title">PRESERVATION</string>
+    <string name="preservation_import_edition_018">Import from Edition 018</string>
+    <string name="personalization_title">PERSONALIZATION</string>
+    <string name="vestiary_title">THE VESTIARY</string>
+    <string name="vestiary_open_cta">OPEN THE VESTIARY</string>
+    <string name="neutral_light_label">NEUTRAL LIGHT</string>
+
+    <string name="action_add_text_layer">Add Text Layer</string>
+    <string name="action_import_photo">Import Photo</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_redo">Redo</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_duplicate">Duplicate</string>
+    <string name="action_mark_finished">Mark Finished</string>
+    <string name="action_mark_draft">Mark Draft</string>
+    <string name="label_title">Title</string>
+
+    <string name="dialog_rename_project">Rename Composition</string>
+    <string name="dialog_rename_layer">Rename Layer</string>
+    <string name="dialog_delete_project_title">Delete Composition</string>
+    <string name="dialog_delete_project_body">Permanently delete \"%1$s\" and its local edit history?</string>
+    <string name="dialog_delete_layer_title">Delete Layer</string>
+    <string name="dialog_delete_layer_body">Remove \"%1$s\" from this composition?</string>
+
+    <string name="a11y_feline_emblem">Callilathe X feline emblem</string>
+    <string name="a11y_back">Back</string>
+    <string name="a11y_command_drawer">Open Command navigation drawer</string>
+    <string name="a11y_clear_search">Clear search</string>
+    <string name="a11y_lock_aspect_ratio">Toggle aspect ratio lock</string>
+    <string name="a11y_hand_mode">Toggle Hand viewport pan mode</string>
+    <string name="a11y_focus_mode">Toggle Focus fullscreen canvas mode</string>
+    <string name="a11y_project_options">Options for %1$s</string>
+    <string name="a11y_toggle_font_favorite">Toggle favorite for %1$s</string>
+    <string name="a11y_toggle_layer_visibility">Toggle visibility for %1$s</string>
+    <string name="a11y_toggle_layer_lock">Toggle lock for %1$s</string>
+    <string name="a11y_move_layer_up">Move %1$s forward</string>
+    <string name="a11y_move_layer_down">Move %1$s backward</string>
+    <string name="a11y_duplicate_layer">Duplicate %1$s</string>
+    <string name="a11y_delete_layer">Delete %1$s</string>
+</resources>

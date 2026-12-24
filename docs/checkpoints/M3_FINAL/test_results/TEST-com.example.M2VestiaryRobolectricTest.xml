@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.M2VestiaryRobolectricTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-21T23:52:13.433Z" hostname="localhost" time="6.173">
+  <properties/>
+  <testcase name="launcherAliasesAreRegisteredAndKeepMainActivityEnabled" classname="com.example.M2VestiaryRobolectricTest" time="0.06"/>
+  <testcase name="identicalDecodedArtworkPixelsAcrossAllWardrobesImportedAndNeutralLight" classname="com.example.M2VestiaryRobolectricTest" time="0.113"/>
+  <testcase name="auntieMameFriday317AmPmAndSafeBoundaryGating" classname="com.example.M2VestiaryRobolectricTest" time="0.057"/>
+  <testcase name="portableZipValidationSecurityCorruptSafeModeAndPersistence" classname="com.example.M2VestiaryRobolectricTest" time="0.111"/>
+  <testcase name="computeDiagnosticsReportsMissingFontsAndContrastIssues" classname="com.example.M2VestiaryRobolectricTest" time="0.044"/>
+  <testcase name="auntieMameEntranceOnlyScopesThresholdWithoutChangingStudio" classname="com.example.M2VestiaryRobolectricTest" time="0.042"/>
+  <testcase name="sampleBitmapPixelClampsAndReturnsExactColor" classname="com.example.M2VestiaryRobolectricTest" time="0.044"/>
+  <testcase name="glyphCollectionCollectionTagsAndLegacyJsonBackwardCompatibility" classname="com.example.M2VestiaryRobolectricTest" time="0.046"/>
+  <testcase name="audioConfigCodecVolumeAndLegacyCompatibility" classname="com.example.M2VestiaryRobolectricTest" time="0.044"/>
+  <testcase name="variationSeamstressAndChameleonGenerators" classname="com.example.M2VestiaryRobolectricTest" time="0.04"/>
+  <testcase name="counterpointGeneratesAllFourModesWithLocksAndReadability" classname="com.example.M2VestiaryRobolectricTest" time="0.031"/>
+  <testcase name="constitutionTypographyFallbackContrastAuditAndChamberAliases" classname="com.example.M2VestiaryRobolectricTest" time="0.03"/>
+  <testcase name="restoreSnapshotSelectiveScopesAndProtectsArmedElegance" classname="com.example.M2VestiaryRobolectricTest" time="0.029"/>
+  <testcase name="chamberOverrideAndAllSixSurfaceTextureSlotsRoundTrip" classname="com.example.M2VestiaryRobolectricTest" time="0.033"/>
+  <testcase name="renderAdaptiveIconBitmapDrawsFelineVectorMarkPixels" classname="com.example.M2VestiaryRobolectricTest" time="4.941"/>
+  <testcase name="wardrobeTransitionsLeaveDocumentUndoHistoryAndExportedArtworkUnchanged" classname="com.example.M2VestiaryRobolectricTest" time="0.423"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.M5TypeAtelierRobolectricTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-23T16:47:24.554Z" hostname="localhost" time="0.586">
+  <properties/>
+  <testcase name="m52_scriptoriumSvgImportRejectsUnsafeOrOversizedAndTracesBitmap" classname="com.example.M5TypeAtelierRobolectricTest" time="0.047"/>
+  <testcase name="m58_fontForgeCompilesValidTtfBlocksReferenceOnlyAndPersistsVersions" classname="com.example.M5TypeAtelierRobolectricTest" time="0.128"/>
+  <testcase name="m54_opticalChamberProofsAndIntentionalOverlapNotes" classname="com.example.M5TypeAtelierRobolectricTest" time="0.072"/>
+  <testcase name="m57_illuminatedAlphabetRendersTransparentPngWithM4Materials" classname="com.example.M5TypeAtelierRobolectricTest" time="0.197"/>
+  <testcase name="m53_linkedComponentUpdatePropagatesWhileDetachedExceptionStaysIntact" classname="com.example.M5TypeAtelierRobolectricTest" time="0.038"/>
+  <testcase name="m55_reversibleMetamorphosisPreservesMasterContoursAndDisclosesStaticNature" classname="com.example.M5TypeAtelierRobolectricTest" time="0.032"/>
+  <testcase name="m51_genesisArmedEleganceStudyHasSevenCapitalsSpaceNotdefAndAlternate" classname="com.example.M5TypeAtelierRobolectricTest" time="0.032"/>
+  <testcase name="m56_sfntParserDetectsVariableFvarAndRejectsMalformedFonts" classname="com.example.M5TypeAtelierRobolectricTest" time="0.034"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

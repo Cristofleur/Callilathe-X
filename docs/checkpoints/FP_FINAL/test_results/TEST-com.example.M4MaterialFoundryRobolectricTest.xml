@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.M4MaterialFoundryRobolectricTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-23T16:47:23.540Z" hostname="localhost" time="1.004">
+  <properties/>
+  <testcase name="m47_genealogyPortableZipRoundTripAndDeterministicReopen" classname="com.example.M4MaterialFoundryRobolectricTest" time="0.438"/>
+  <testcase name="m43_threeMagnumOpusStudiesExhibitSignaturePhysicalResponses" classname="com.example.M4MaterialFoundryRobolectricTest" time="0.157"/>
+  <testcase name="m46_liveTypographicFillsReflowAndKeepBindingOnTextAndShapes" classname="com.example.M4MaterialFoundryRobolectricTest" time="0.031"/>
+  <testcase name="m45_sharedLightRigLinksChannelsAndPersistsInDocument" classname="com.example.M4MaterialFoundryRobolectricTest" time="0.062"/>
+  <testcase name="m41_swatchCapturePerspectiveRectificationAndLightingFlattening" classname="com.example.M4MaterialFoundryRobolectricTest" time="0.065"/>
+  <testcase name="m42_seamlessRepeatEliminatesJoinAndRendersAll3ProofSurfaces" classname="com.example.M4MaterialFoundryRobolectricTest" time="0.128"/>
+  <testcase name="m44_wearPolishChipMasksAreNonDestructiveAndExportablePng" classname="com.example.M4MaterialFoundryRobolectricTest" time="0.116"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

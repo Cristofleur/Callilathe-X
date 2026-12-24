@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.FPFormPhantomRobolectricTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-23T16:46:59.964Z" hostname="localhost" time="5.056">
+  <properties/>
+  <testcase name="fp02_felineTransparentPngDirectionalCastAndContactShadowsHaveZeroRectangularFrame" classname="com.example.FPFormPhantomRobolectricTest" time="4.133"/>
+  <testcase name="fp03_universalColorLabSamplingNeverMutatesSourceAndPersistsHistory" classname="com.example.FPFormPhantomRobolectricTest" time="0.249"/>
+  <testcase name="fp01_geometryFoundryHas104PresetsConversionBooleansSvgAndVaultPersistence" classname="com.example.FPFormPhantomRobolectricTest" time="0.193"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,29 @@
+# M6 Complete Source Archive Manifest
+Total entries: 240
+Included roots:  app/src app/build.gradle.kts build.gradle.kts settings.gradle.kts gradle.properties gradlew gradle .env.example .gitignore metadata.json
+Excluded: *.apk, *.aab, *.keystore, *.jks, app/build, build, .gradle, .git
+
+## Critical Build File Checks
+PRESENT: gradlew
+PRESENT: gradle/libs.versions.toml
+PRESENT: gradle/wrapper/gradle-wrapper.jar
+PRESENT: gradle/wrapper/gradle-wrapper.properties
+PRESENT: build.gradle.kts
+PRESENT: settings.gradle.kts
+PRESENT: gradle.properties
+PRESENT: app/build.gradle.kts
+PRESENT: metadata.json
+
+## Top-Level Entries
+app/build.gradle.kts
+app/src
+build.gradle.kts
+.env.example
+.gitignore
+gradle/
+gradle/libs.versions.toml
+gradle.properties
+gradlew
+gradle/wrapper
+metadata.json
+settings.gradle.kts

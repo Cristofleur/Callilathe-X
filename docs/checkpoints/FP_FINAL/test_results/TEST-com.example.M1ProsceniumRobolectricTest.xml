@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.M1ProsceniumRobolectricTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-23T16:47:11.800Z" hostname="localhost" time="0.537">
+  <properties/>
+  <testcase name="proofFixtureEnvelopeClawRegisterTopRowAndChronologicalExportOrder" classname="com.example.M1ProsceniumRobolectricTest" time="0.047"/>
+  <testcase name="pinnedPriorTileStaysFixedAndShiftsUnpinnedItems" classname="com.example.M1ProsceniumRobolectricTest" time="0.041"/>
+  <testcase name="offlinePersistenceLongCaptionStaleRefreshAndExportBundleIntegrity" classname="com.example.M1ProsceniumRobolectricTest" time="0.336"/>
+  <testcase name="reorderingPostsNeverReordersCarouselSlidesAndViceVersa" classname="com.example.M1ProsceniumRobolectricTest" time="0.054"/>
+  <testcase name="independentCropRatiosNeverMutateOtherRatiosOrStretchMaster" classname="com.example.M1ProsceniumRobolectricTest" time="0.053"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

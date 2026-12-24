@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.PhaseE01ChromaticCompositionTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-23T18:19:19.302Z" hostname="localhost" time="0.98">
+  <properties/>
+  <testcase name="hsv roundtrip and hex parser handle 3 6 8 digit and invalid forms" classname="com.example.PhaseE01ChromaticCompositionTest" time="0.032"/>
+  <testcase name="wcag contrast inspector reports exact ratios and handles translucency" classname="com.example.PhaseE01ChromaticCompositionTest" time="0.033"/>
+  <testcase name="repository palette collections reorder selective apply and gradient application work" classname="com.example.PhaseE01ChromaticCompositionTest" time="0.278"/>
+  <testcase name="palette json and plain hex import export roundtrip preserves metadata" classname="com.example.PhaseE01ChromaticCompositionTest" time="0.038"/>
+  <testcase name="v2 to v3 migration preserves 3867 fonts projects and existing palettes with defaults" classname="com.example.PhaseE01ChromaticCompositionTest" time="0.434"/>
+  <testcase name="colorway variant strictly preserves locked swatch indices" classname="com.example.PhaseE01ChromaticCompositionTest" time="0.03"/>
+  <testcase name="sampleSourceBitmapColor returns exact pixel from raw bitmap" classname="com.example.PhaseE01ChromaticCompositionTest" time="0.034"/>
+  <testcase name="gradient construction and interpolation hit stop endpoints and midpoints" classname="com.example.PhaseE01ChromaticCompositionTest" time="0.031"/>
+  <testcase name="all six harmony modes support adjustable counts and preserve alpha" classname="com.example.PhaseE01ChromaticCompositionTest" time="0.032"/>
+  <testcase name="chromatic variations shift luminance or saturation monotonically" classname="com.example.PhaseE01ChromaticCompositionTest" time="0.032"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

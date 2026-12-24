@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.M3DarkroomSupremeRobolectricTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-22T09:46:51.368Z" hostname="localhost" time="4.641">
+  <properties/>
+  <testcase name="m31_ingestionPreservesOriginalBytesExifAndRawStatusHonesty" classname="com.example.M3DarkroomSupremeRobolectricTest" time="1.921"/>
+  <testcase name="m37_scarletDissectionNineAdditionalPortraitsSyncAndBatchExportWithPerfMetrics" classname="com.example.M3DarkroomSupremeRobolectricTest" time="1.807"/>
+  <testcase name="m35_anatomistExplicitSourceHealDodgeBurnAndDetailSeparation" classname="com.example.M3DarkroomSupremeRobolectricTest" time="0.068"/>
+  <testcase name="m33_scarletDissectionIsolatesGloveToPlumProtectsMouthFlowerEyeSkinAndSuppressesGreenReflection" classname="com.example.M3DarkroomSupremeRobolectricTest" time="0.161"/>
+  <testcase name="m32_monotonicCurvesThreeWayGradeWhiteBalanceAndVestiaryInvariance" classname="com.example.M3DarkroomSupremeRobolectricTest" time="0.08"/>
+  <testcase name="m34_dissectionSupremeEdgeFixturesShadowLayerProofsAndBulkRetriesCancel" classname="com.example.M3DarkroomSupremeRobolectricTest" time="0.35"/>
+  <testcase name="m36_cubeLutValidationReorderableStackIncisionOfLightAndSkepticalMirrorIsolation" classname="com.example.M3DarkroomSupremeRobolectricTest" time="0.193"/>
+  <system-out><![CDATA[M3_PERF tiled_1200x1200 durationMs=908 estPeakMB=18 tiles=9
+M3_PERF batch_export_10_portraits durationMs=676 zipBytes=147214
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

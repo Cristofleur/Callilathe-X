@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.LayerGeometryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-19T06:22:17.211Z" hostname="localhost" time="0.037">
+  <properties/>
+  <testcase name="independent edge crop keeps uncropped center baseWidth baseHeight and rotation stationary" classname="com.example.LayerGeometryTest" time="0.035"/>
+  <testcase name="hitTest respects rotated and cropped bounds" classname="com.example.LayerGeometryTest" time="0.0"/>
+  <testcase name="crop insets clamp safely without collapsing below 5 percent visible area" classname="com.example.LayerGeometryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
