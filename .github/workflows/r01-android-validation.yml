@@ -20,7 +20,8 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
+          cache: gradle
       - name: Provision Android command-line tools
         uses: android-actions/setup-android@v3
         with:
@@ -52,9 +53,10 @@ jobs:
             app/build/test-results/testDebugUnitTest/*.xml
             app/build/reports/tests/testDebugUnitTest/
       - name: Archive test APK (not an update for installed apps)
-        if: success()
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: r01-disposable-debug-apk-not-for-upgrading
+          if-no-files-found: warn
           retention-days: 7
           path: app/build/outputs/apk/debug/*.apk
