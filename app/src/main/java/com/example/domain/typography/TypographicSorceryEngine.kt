@@ -147,7 +147,7 @@ object TypographicSorceryEngine {
   ): SorceryLayoutResult {
     val formatted = transformCase(layer.text, layer.letterCase)
     val stepY = (layer.fontSizePx * layer.lineHeightMultiplier).coerceAtLeast(layer.fontSizePx * 0.6f)
-    val targetWidth = if (layer.autoWidth) 0f else layer.boxWidth.coerceAtLeast(80f)
+    val targetWidth = if (layer.autoWidth) 0f else layer.boxWidth.coerceAtLeast(1f)
     val spacing = layer.letterSpacingPx
 
     fun measureClustered(str: String): Float {
@@ -202,7 +202,7 @@ object TypographicSorceryEngine {
 
     val boxW =
       if (targetWidth > 0f) targetWidth
-      else max(40f, lines.maxOfOrNull { it.width } ?: 40f)
+      else max(1f, lines.maxOfOrNull { it.width } ?: 1f)
     val boxH = max(layer.fontSizePx, (lines.lastOrNull()?.yTop ?: 0f) + max(stepY, layer.fontSizePx))
 
     val s = layer.sorcery

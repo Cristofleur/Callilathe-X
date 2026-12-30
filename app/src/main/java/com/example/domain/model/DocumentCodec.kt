@@ -1,5 +1,6 @@
 package com.example.domain.model
 
+import com.example.domain.typography.TextSizePolicy
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -274,12 +275,12 @@ object DocumentCodec {
           text = obj.optString("text", ""),
           fontSha256 = fontSha,
           fontDisplayName = obj.optString("fontDisplayName", "Bodoni Moda Italic"),
-          fontSizePx = obj.optDouble("fontSizePx", 140.0).toFloat().coerceAtLeast(8f),
+          fontSizePx = TextSizePolicy.bounded(obj.optDouble("fontSizePx", 140.0).toFloat()),
           colorArgb = obj.optInt("colorArgb", 0xFFE7D7B5.toInt()),
           centerX = centerX,
           centerY = centerY,
-          boxWidth = obj.optDouble("boxWidth", 1800.0).toFloat().coerceAtLeast(80f),
-          estimatedHeight = obj.optDouble("estimatedHeight", 240.0).toFloat().coerceAtLeast(40f),
+          boxWidth = obj.optDouble("boxWidth", 1800.0).toFloat().coerceAtLeast(1f),
+          estimatedHeight = obj.optDouble("estimatedHeight", 240.0).toFloat().coerceAtLeast(1f),
           rotationDeg = rotationDeg,
           opacity = opacity,
           visible = visible,

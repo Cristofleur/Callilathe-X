@@ -1,5 +1,6 @@
 package com.example.domain.math
 
+import com.example.domain.typography.TextSizePolicy
 import com.example.domain.model.CropInsets
 import com.example.domain.model.ImageLayer
 import com.example.domain.model.LayerItem
@@ -245,11 +246,9 @@ object LayerGeometry {
         )
       }
       is TextLayer -> {
-        layer.copy(
-          centerX = cw / 2f,
-          centerY = ch / 2f,
-          boxWidth = (cw * 0.8f).coerceAtLeast(200f),
-        )
+        val scale = if (fillMode) maxOf(cw / layer.visibleWidth.coerceAtLeast(1f), ch / layer.visibleHeight.coerceAtLeast(1f))
+          else minOf(cw * factor / layer.visibleWidth.coerceAtLeast(1f), ch * factor / layer.visibleHeight.coerceAtLeast(1f))
+        TextSizePolicy.scale(layer, scale).copy(centerX = cw / 2f, centerY = ch / 2f)
       }
       is ShapeLayer -> {
         val scale =
@@ -377,12 +376,9 @@ object LayerGeometry {
             rotationDeg = nextRot,
           )
         is TextLayer ->
-          l.copy(
+          TextSizePolicy.scale(l, scaleMultiplier).copy(
             centerX = nextCx,
             centerY = nextCy,
-            boxWidth = (l.boxWidth * scaleMultiplier).coerceAtLeast(60f),
-            fontSizePx = (l.fontSizePx * scaleMultiplier).coerceIn(8f, 800f),
-            estimatedHeight = (l.estimatedHeight * scaleMultiplier).coerceAtLeast(24f),
             rotationDeg = nextRot,
           )
         is ShapeLayer ->

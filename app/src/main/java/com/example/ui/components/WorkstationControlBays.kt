@@ -172,7 +172,7 @@ fun TransformControlBay(
         ParameterSliderRow(
           label = if (selected is TextLayer) "BOX WIDTH" else "WIDTH",
           value = widthDraft,
-          range = 80f..(doc.widthPx * 1.6f),
+          range = if (selected is TextLayer) 1f..maxOf(doc.widthPx * 4f, currentW) else 80f..(doc.widthPx * 1.6f),
           valueText = "${widthDraft.roundToInt()} px",
           onValueChange = { widthDraft = it },
           onChangeFinished = {
@@ -182,7 +182,7 @@ fun TransformControlBay(
                   val ratio = l.visibleWidth / l.visibleHeight.coerceAtLeast(1f)
                   LayerGeometry.resizeImageVisible(l, widthDraft, (widthDraft / ratio).coerceAtLeast(24f))
                 }
-                is TextLayer -> l.copy(boxWidth = widthDraft)
+                is TextLayer -> l.copy(boxWidth = widthDraft, autoWidth = false)
                 is ShapeLayer -> l.copy(width = widthDraft)
               }
             }

@@ -1,5 +1,7 @@
 package com.example.ui
 
+import com.example.domain.typography.TypographicSorceryEngine
+import com.example.domain.typography.TextSizePolicy
 import android.app.Application
 import android.content.Context
 import android.graphics.Bitmap
@@ -965,11 +967,10 @@ class CallilatheViewModel(
     val textLayer = doc.selectedLayer as? TextLayer ?: return
     viewModelScope.launch {
       if (font != null) assetRepo.markFontUsed(font.sha256)
-      val newH = measureTextHeight(textLayer.text, font?.sha256, textLayer.fontSizePx, textLayer.boxWidth)
       val display = if (font == null) "Bodoni Moda Italic" else "${font.familyName} (${font.styleName})"
       commitDocumentChange("Change typeface") { current ->
         current.updateLayer(textLayer.id) { l ->
-          if (l is TextLayer) l.copy(fontSha256 = font?.sha256, fontDisplayName = display, estimatedHeight = newH) else l
+          if (l is TextLayer) reflowTextLayer(l.copy(fontSha256 = font?.sha256, fontDisplayName = display)) else l
         }
       }
       returnFromSecondary()
@@ -1044,9 +1045,10 @@ class CallilatheViewModel(
             LayerGeometry.resizeImageVisible(layer, nextW, nextH)
           }
           is TextLayer -> {
-            val nextBoxW = (layer.boxWidth + localDelta.x * 2f).coerceIn(120f, doc.widthPx * 2f)
-            val estH = measureTextHeight(layer.text, layer.fontSha256, layer.fontSizePx, nextBoxW)
-            layer.copy(boxWidth = nextBoxW, estimatedHeight = estH)
+            val sx = localDelta.x * 2f / layer.boxWidth.coerceAtLeast(1f)
+            val sy = localDelta.y * 2f / layer.estimatedHeight.coerceAtLeast(1f)
+            val delta = if (kotlin.math.abs(sx) >= kotlin.math.abs(sy)) sx else sy
+            reflowTextLayer(TextSizePolicy.scale(layer, 1f + delta))
           }
           is ShapeLayer -> {
             val ratio = (layer.width / layer.height.coerceAtLeast(1f)).coerceIn(0.1f, 10f)
@@ -1075,7 +1077,13 @@ class CallilatheViewModel(
     val doc = _activeDocument.value ?: return
     val selected = doc.selectedLayer ?: return
     if (selected.locked && label != "Lock layer") return
-    commitDocumentChange(label) { current -> current.updateLayer(selected.id, block) }
+    commitDocumentChange(label) { current -> current.updateLayer(selected.id) { layer ->
+      val next = block(layer)
+      if (next is TextLayer && layer is TextLayer &&
+        (next.boxWidth != layer.boxWidth || next.fontSizePx != layer.fontSizePx || next.autoWidth != layer.autoWidth)) {
+        reflowTextLayer(next)
+      } else next
+    } }
   }
 
   fun updateSelectedImageCrop(crop: CropInsets) {
@@ -1102,8 +1110,7 @@ class CallilatheViewModel(
     val selected = doc.selectedLayer as? TextLayer ?: return
     if (selected.locked) return
     val updated = transform(selected)
-    val estH = measureTextHeight(updated.text, updated.fontSha256, updated.fontSizePx, updated.boxWidth)
-    val finalized = updated.copy(estimatedHeight = estH, name = updated.text.take(24).ifBlank { updated.name })
+    val finalized = reflowTextLayer(updated.copy(name = updated.text.take(24).ifBlank { updated.name }))
     commitDocumentChange(label) { current -> current.updateLayer(selected.id) { finalized } }
   }
 
@@ -2132,6 +2139,17 @@ class CallilatheViewModel(
       }
     }
     if (loadedAny) _bitmapGeneration.value++
+  }
+
+  private fun reflowTextLayer(layer: TextLayer): TextLayer {
+    val safe = layer.copy(fontSizePx = TextSizePolicy.bounded(layer.fontSizePx), boxWidth = layer.boxWidth.coerceAtLeast(1f))
+    val paint = TextPaint()
+    TypographicSorceryEngine.configurePaint(paint, safe, assetRepo.getTypeface(safe.fontSha256), defaultDisplayTypeface)
+    val layout = TypographicSorceryEngine.layout(safe, paint)
+    return safe.copy(
+      boxWidth = if (safe.autoWidth) layout.contentWidth.coerceAtLeast(1f) else safe.boxWidth,
+      estimatedHeight = layout.contentHeight.coerceAtLeast(1f),
+    )
   }
 
   private fun measureTextHeight(text: String, fontSha256: String?, fontSizePx: Float, boxWidth: Float): Float {

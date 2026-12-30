@@ -1,5 +1,8 @@
 package com.example.ui.components
 
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.foundation.text.KeyboardOptions
+import com.example.domain.typography.TextSizePolicy
 import android.graphics.Typeface
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -199,10 +202,58 @@ fun TypeControlBay(
           })
         }
 
-        var sizeDraft by remember(textLayer.id, textLayer.fontSizePx) { mutableFloatStateOf(textLayer.fontSizePx) }
-        ParameterSliderRow("FONT SIZE", sizeDraft, 24f..420f, "${sizeDraft.roundToInt()} px", { sizeDraft = it }, {
-          onUpdateTextLayer("Resize type") { it.copy(fontSizePx = sizeDraft) }
-        })
+        var sliderPosition by remember(textLayer.id, textLayer.fontSizePx) {
+          mutableFloatStateOf(TextSizePolicy.toSlider(textLayer.fontSizePx))
+        }
+        var sizeInput by remember(textLayer.id, textLayer.fontSizePx) {
+          mutableStateOf(textLayer.fontSizePx.toString())
+        }
+        val exactSize = TextSizePolicy.parseExact(sizeInput)
+        ParameterSliderRow(
+          "FONT SIZE", sliderPosition, 0f..1f,
+          "${TextSizePolicy.fromSlider(sliderPosition).roundToInt()} px",
+          { sliderPosition = it; sizeInput = TextSizePolicy.fromSlider(it).toString() },
+          {
+            onUpdateTextLayer("Resize type") { it.copy(fontSizePx = TextSizePolicy.fromSlider(sliderPosition)) }
+          },
+        )
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+          OutlinedTextField(
+            value = sizeInput, onValueChange = { sizeInput = it },
+            label = { Text("Size in canvas px") }, singleLine = true,
+            isError = exactSize == null,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            modifier = Modifier.weight(1f).testTag("type_font_size_input"),
+          )
+          ArmedActionButton("APPLY", onClick = {
+            exactSize?.let { px -> onUpdateTextLayer("Exact font size") { it.copy(fontSizePx = px) } }
+          }, testTag = "type_font_size_apply")
+        }
+        if (exactSize == null) Text("Enter 0.5–32,768 px", color = ArmedElegancePalette.Platinum, fontSize = 12.sp)
+        Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+          ArmedActionButton("½×", onClick = {
+            onUpdateTextLayer("Half type size") { TextSizePolicy.scale(it, 0.5f) }
+          })
+          ArmedActionButton("2×", onClick = {
+            onUpdateTextLayer("Double type size") { TextSizePolicy.scale(it, 2f) }
+          })
+          listOf(0.25f, 0.5f, 1f, 2f).forEach { fraction ->
+            ArmedActionButton("${(fraction * 100).roundToInt()}% H", onClick = {
+              onUpdateTextLayer("Canvas-relative type size") {
+                it.copy(fontSizePx = TextSizePolicy.bounded(doc.heightPx * fraction))
+              }
+            })
+          }
+        }
+        Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+          ArmedActionButton("FREE WIDTH", selected = textLayer.autoWidth, onClick = {
+            onUpdateTextLayer("Free text width") { it.copy(autoWidth = true) }
+          }, testTag = "type_free_width")
+          ArmedActionButton("WRAP", selected = !textLayer.autoWidth, onClick = {
+            onUpdateTextLayer("Wrap text") { it.copy(autoWidth = false) }
+          })
+        }
+        Text("Free width keeps your intentional line breaks and lets type extend beyond the canvas.", fontSize = 12.sp, color = ArmedElegancePalette.Platinum)
       }
 
       TypeSubTab.LAYOUT -> {

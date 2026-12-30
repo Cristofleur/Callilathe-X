@@ -10,7 +10,7 @@ class R02CanvasLayoutPolicyTest {
   @Test fun shortPortraitProtectsCanvasSpace() {
     assertFalse(CanvasLayoutPolicy.usesSideInspector(360f, 480f))
     assertTrue(CanvasLayoutPolicy.dockHeight(480f, 252f) <= 164f)
-    assertTrue(CanvasLayoutPolicy.previewHeight(400f, 320f) <= 120f)
+    assertEquals(120f, CanvasLayoutPolicy.previewHeight(400f, 320f), 0.01f)
   }
 
   @Test fun tallPortraitHonorsPreferredDockAndExpandsPreview() {
