@@ -3903,6 +3903,64 @@ class CallilatheViewModel(
     }
   }
 
+  /** Adds an aspect-preserving transparent artwork layer without replacing existing layers. */
+  fun insertLetterAlchemyArtwork(
+    draft: com.example.domain.typeatelier.AlchemyDraft,
+    typeface: Typeface,
+    colorArgb: Int,
+  ) {
+    val destination = _activeDocument.value ?: run {
+      _statusMessage.value = "Open a composition before transferring lettering."
+      return
+    }
+    if (_isBusy.value) return
+    _isBusy.value = true
+    viewModelScope.launch {
+      try {
+        val asset = withContext(Dispatchers.Default) {
+          val bitmap = com.example.domain.typeatelier.LetterAlchemyRenderer.bitmap(draft, typeface, colorArgb)
+          try {
+            assetRepo.saveGeneratedBitmapAsAsset("Letter Alchemy - " + draft.text.take(48), bitmap)
+          } finally {
+            bitmap.recycle()
+          }
+        }
+        assetRepo.loadPreviewBitmap(asset.sha256)
+        _bitmapGeneration.value++
+        val current = _activeDocument.value
+        if (current == null || current.id != destination.id) {
+          _statusMessage.value = "Composition changed during transfer; original documents were untouched."
+          return@launch
+        }
+        val scale = minOf(
+          current.widthPx * 0.75f / asset.widthPx.coerceAtLeast(1),
+          current.heightPx * 0.75f / asset.heightPx.coerceAtLeast(1),
+        )
+        val layer = ImageLayer(
+          name = "Letter Alchemy - " + draft.text.take(32),
+          assetSha256 = asset.sha256,
+          sourceWidth = asset.widthPx,
+          sourceHeight = asset.heightPx,
+          centerX = current.widthPx / 2f,
+          centerY = current.heightPx / 2f,
+          baseWidth = asset.widthPx * scale,
+          baseHeight = asset.heightPx * scale,
+        )
+        commitDocumentChange("Insert Letter Alchemy artwork") {
+          it.copy(layers = it.layers + layer, selectedLayerId = layer.id, multiSelectedIds = emptySet())
+        }
+        navigateTo(AppScreen.WORKSTATION)
+        _statusMessage.value = "Lettering added as transparent artwork. Your Alchemy draft is preserved."
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        _statusMessage.value = "Lettering transfer failed: ${e.message ?: "unknown error"}"
+      } finally {
+        _isBusy.value = false
+      }
+    }
+  }
+
   fun applyExportedTypeAtelierFontToCanvas() {
     val sha = lastExportedTypeAtelierFontSha
     val doc = _activeDocument.value
