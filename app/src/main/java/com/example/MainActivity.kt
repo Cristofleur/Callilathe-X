@@ -452,6 +452,11 @@ fun CallilatheApp(viewModel: CallilatheViewModel) {
               onExportIlluminatedPng = viewModel::exportTypeAtelierIlluminatedPng,
               onApplyExportedFontToCanvas = viewModel::applyExportedTypeAtelierFontToCanvas,
               onBack = viewModel::returnFromSecondary,
+              fonts = fonts,
+              defaultTypeface = viewModel.defaultDisplayTypeface,
+              loadTypefaceAsync = viewModel::loadTypefaceAsync,
+              hasDocument = activeDoc != null,
+              onTransferLettering = viewModel::insertLetterAlchemyArtwork,
             )
           }
         }
