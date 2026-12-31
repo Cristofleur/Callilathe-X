@@ -1,6 +1,9 @@
 package com.example.ui.screens.typeatelier
 
 import android.graphics.Bitmap
+import android.graphics.Typeface
+import com.example.data.local.FontEntity
+import com.example.domain.typeatelier.AlchemyDraft
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -50,6 +53,7 @@ import com.example.domain.model.TypographyRole
 import com.example.ui.theme.VelvetAtmosphereBackdrop
 
 enum class TypeAtelierTab(val label: String) {
+  ALCHEMY("LETTER ALCHEMY"),
   GENESIS("GENESIS"),
   SCRIPTORIUM("SCRIPTORIUM"),
   COMPONENTS("COMPONENTS"),
@@ -83,6 +87,11 @@ fun TypeAtelierScreen(
   onApplyExportedFontToCanvas: () -> Unit,
   onBack: () -> Unit,
   modifier: Modifier = Modifier,
+  fonts: List<FontEntity> = emptyList(),
+  defaultTypeface: Typeface? = null,
+  loadTypefaceAsync: suspend (String?) -> Typeface? = { null },
+  hasDocument: Boolean = false,
+  onTransferLettering: (AlchemyDraft, Typeface, Int) -> Unit = { _, _, _ -> },
 ) {
   BackHandler { onBack() }
 
@@ -94,7 +103,7 @@ fun TypeAtelierScreen(
       library.projects.firstOrNull { it.id == library.activeProjectId } ?: library.projects.firstOrNull()
     }
 
-  var activeTab by remember { mutableStateOf(TypeAtelierTab.SCRIPTORIUM) }
+  var activeTab by remember { mutableStateOf(TypeAtelierTab.ALCHEMY) }
   var selectedGlyphKey by remember(activeProject?.id) {
     mutableStateOf(
       activeProject?.glyphs?.firstOrNull { it.glyphName == "A" }?.key
@@ -131,7 +140,7 @@ fun TypeAtelierScreen(
         backContentDescription = "Back from Type Atelier",
         backTestTag = "type_atelier_back_button",
         trailingContent = {
-          Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+          if (activeTab != TypeAtelierTab.ALCHEMY) Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             ArmedActionButton(
               label = "UNDO",
               enabled = undoStack.isNotEmpty(),
@@ -161,7 +170,7 @@ fun TypeAtelierScreen(
       ArmedStarDivider(modifier = Modifier.padding(horizontal = 16.dp))
 
       // Active project summary + tab rail
-      if (activeProject != null) {
+      if (activeProject != null && activeTab != TypeAtelierTab.ALCHEMY) {
         Row(
           modifier =
             Modifier
@@ -229,7 +238,23 @@ fun TypeAtelierScreen(
         }
       }
 
-      if (activeProject == null) {
+      if (activeTab == TypeAtelierTab.ALCHEMY) {
+        Column(
+          modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+          verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+          LetterAlchemyContent(
+            fonts = fonts,
+            defaultTypeface = defaultTypeface,
+            loadTypefaceAsync = loadTypefaceAsync,
+            hasDocument = hasDocument,
+            isBusy = isBusy,
+            onTransfer = onTransferLettering,
+          )
+          Spacer(Modifier.height(24.dp))
+        }
+      } else if (activeProject == null) {
         Box(modifier = Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
           Text(
             "No typeface study loaded.",
@@ -270,6 +295,7 @@ fun TypeAtelierScreen(
           verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
           when (activeTab) {
+            TypeAtelierTab.ALCHEMY -> Unit
             TypeAtelierTab.GENESIS ->
               GenesisTabContent(
                 library = library,
